@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr">{{BAT}}%</span>
+    <a href="act:back" class="subback"><span class="bk"></span>电池</a>
+  </div>
+  {{XBUSY}}
+  <div class="rows">
+    <a href="act:x:charge" class="row">
+      <span class="lab">优化电池充电<span class="st">{{XCHGSTATE}}</span></span>
+      <span class="ctrl"><span class="sw {{XCHGCLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:psm" class="row">
+      <span class="lab">无线局域网节能<span class="st">{{PSMSTATE}}</span></span>
+      <span class="ctrl"><span class="sw {{PSMCLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:dps" class="row">
+      <span class="lab">直供电<span class="st">接通电源时不经电池供电</span></span>
+      <span class="ctrl"><span class="sw {{DPSCLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  {{XCHGNOW}}
+  <div class="note">长时间连接电源时，电量保持在约 80%，以减少电池损耗。外出前可选择“充电至 100%”。</div>
+  <div class="grp">
+    <div class="duo"><span class="dc"><span class="ck">{{PWRLBL}}</span><span class="cvs">{{PWR}} W</span></span><span class="dc"><span class="ck">电池温度</span><span class="cvs">{{BATTEMP}}°</span></span></div>
+    <div class="duo"><span class="dc"><span class="ck">电池</span><span class="cvs">{{BATV}} V</span></span><span class="dc"><span class="ck">充电器</span><span class="cvs">{{CHGV}} V</span></span></div>
+    <div class="dend"></div>
+  </div>
+  <div class="pgpad"></div>
+</body>
+</html>

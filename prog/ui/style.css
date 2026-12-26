@@ -1,0 +1,878 @@
+/* TopFlow 屏幕界面。基于 zwrt-devui 的 style.css（MIT）换色改版。
+   litehtml：没有 grid、脚本、动画、图片；图标是字体私用区里的字符。 */
+
+html, body { margin: 0; padding: 0; }
+body {
+  width: 320px; min-height: 480px; position: relative;
+  font-family: sans-serif; font-size: 13px; color: #f4f6ff;
+  background: #151a38;
+}
+body.wp { background: #151a38 url(wallpaper); }
+.wp .sbar { background: transparent; }
+/* over a wallpaper, text that would sit on it bare gets glass under it */
+.wp .home-ring {  border-radius: 134px; }
+.wp .home-foot .hf { padding: 1px 10px; border-radius: 12px;  }
+.wp .ccl { display: inline-block; margin-top: 5px; padding: 0 7px; height: 16px; line-height: 16px;
+           border-radius: 8px;  }
+.modal.wp {  border-color: transparent; }
+.wp .custom-page > p.note { padding: 7px 10px; border-radius: 12px;  }
+
+/* ---- accents: filled controls (dark text on the accent) ---- */
+/* accent text */
+/* accent fills */
+/* generation chip: 5G family in the second accent, 4G/LTE in the first */
+
+/* ---- status bar: drawn natively over this 26px slot ---- */
+.sbar { height: 26px; line-height: 26px; padding: 0 5px 0 8px; overflow: hidden; font-size: 13px; background: #151a38; }
+.sbar .clk { font-size: 15px; font-weight: 800; }
+.sbar .r { float: right; height: 26px; line-height: 26px; text-align: right; white-space: nowrap; }
+.spd { display: inline-block; height: 17px; line-height: 17px; margin-right: 7px; font-size: 11px; font-weight: 700; color: #b2bbe0; vertical-align: middle; }
+.gt { display: inline-block; width: 15px; height: 17px; line-height: 9px; font-size: 9px; font-weight: 800; vertical-align: top; text-align: left; }
+
+/* generation badge / chip */
+.gen, .chip { display: inline-block; font-size: 12px; font-weight: 800; padding: 1px 8px;
+              border-radius: 10px; color: #ffffff; background: #8f9bc9; }
+/* Where a box sets both height and line-height, line-height is chosen so
+   line-height minus the text box (font line height: 13px -> 15, 14px -> 16,
+   16px -> 19, 26px -> 31) is even: an odd leading rounds the text a pixel low. */
+.chip { height: 20px; line-height: 19px; padding: 0 9px; vertical-align: middle; }
+
+/* battery icon (custom templates) */
+.bw { display: inline-block; height: 17px; line-height: 17px; vertical-align: middle; white-space: nowrap; font-size: 0; margin-left: 7px; }
+.batt { display: inline-block; width: 40px; height: 15px; line-height: 15px; text-align: center;
+        border: 1px solid #f4f6ff; border-radius: 3px; vertical-align: middle;
+        overflow: hidden; font-size: 9px; font-weight: 800; background: #f4f6ff; color: #ffffff; }
+.batt.chg { background: #5ce6b0; color: #ffffff; }
+.batt.low { background: #ff8f99; color: #ffffff; }
+.tip { display: inline-block; width: 2px; height: 7px; border-radius: 0 2px 2px 0;
+       background: #f4f6ff; vertical-align: middle; }
+
+/* ---- cards: translucent glass ---- */
+.card { margin: 8px 10px 0; border-radius: 16px; padding: 9px 12px; overflow: hidden;
+         border: 1px solid transparent; }
+.card.hsrmode { border-color: rgba(167,139,250,0.55); box-shadow: inset 3px 0 0 #84c4ff;
+                background: linear-gradient(145deg, rgba(139,92,246,0.30), rgba(76,29,149,0.18)); }
+.card.hsrmode .title { color: #f4f6ff; }
+.hsrmode-note { margin-top: 2px; margin-bottom: 4px; font-size: 11px; line-height: 14px; letter-spacing: 1px; color: #b2bbe0; }
+.title { font-size: 15px; font-weight: 700; overflow: hidden; }
+.title .sub { font-size: 12px; font-weight: 400; color: #b2bbe0; margin-left: 6px; }
+.ok { color: #5ce6b0; }
+.r { float: right; }
+.sec { color: #b2bbe0; font-size: 11px; padding: 6px 0 3px; letter-spacing: 1px; }
+
+table { width: 100%; border-collapse: collapse; }
+td { padding: 3px 0; vertical-align: middle; font-size: 13px; }
+td.kv-l { width: 96px; color: #b2bbe0; white-space: nowrap; }
+.val { text-align: right; }
+.sigtab { table-layout: fixed; }
+.sigtab td.kv-l { width: 88px; }
+.sigtab .val { width: 178px; white-space: normal; overflow: hidden;
+               word-wrap: break-word; overflow-wrap: break-word; word-break: break-all; }
+.sigtab .val.sm { font-size: 12px; line-height: 1.25; }
+a.rev { text-decoration: none; font-size: 12px; padding: 1px 9px; border-radius: 10px;
+        background: rgba(255,255,255,0.10); color: #f4f6ff; }
+a.rev.r { float: right; }
+
+/* status-bar style signal badge (custom templates) */
+.sig { display: inline-block; width: 43px; height: 17px; position: relative; vertical-align: middle; line-height: 17px; }
+.sig .gt { position: absolute; left: 0; top: 2px; width: 16px; height: 9px; line-height: 9px; }
+.sbars { display: block; position: absolute; right: 0; bottom: 0; width: 27px; height: 17px; text-align: right; }
+.sig i { display: inline-block; width: 4px; margin-left: 1px; vertical-align: bottom;
+         background: #8f9bc9; border-radius: 4px 4px 1px 1px; }
+.sig i.on { background: #f4f6ff; }
+
+/* ---- home page (00-home.html): clock inside the battery ring ---- */
+.home-ring { position: relative; width: 268px; height: 268px; margin: 14px auto 0; text-align: center; }
+.home-time { padding-top: 54px; font-size: 66px; line-height: 70px; font-weight: 700; letter-spacing: 1px; }
+.home-date { font-size: 15px; color: #b2bbe0; margin-top: 2px; }
+.home-net { margin-top: 12px; font-size: 0; white-space: nowrap; }
+.home-net .chip { font-size: 13px; margin-right: 7px; }
+.ico-bars { display: inline-block; width: 20px; height: 17px; margin-right: 6px; vertical-align: middle; }
+.home-oper { display: inline-block; font-size: 15px; vertical-align: middle; }
+.home-rate { margin-top: 10px; font-size: 0; white-space: nowrap; }
+.home-rate .hr { display: inline-block; margin: 0 8px; font-size: 16px; font-weight: 700; vertical-align: middle; }
+.home-rate .ar { font-size: 14px; margin-right: 3px; }
+.home-foot { margin-top: 16px; text-align: center; font-size: 0; white-space: nowrap; }
+.home-foot .hf { display: inline-block; margin: 0 9px; font-size: 15px; vertical-align: middle; }
+.ico-wifi { display: inline-block; width: 22px; height: 14px; margin-right: 5px; vertical-align: middle; }
+.ico-bolt { display: inline-block; width: 9px; height: 13px; margin-left: 5px; vertical-align: middle; }
+.home-facts { margin: 16px 10px 0; font-size: 0; text-align: center; }
+.home-fact { display: inline-block; box-sizing: border-box; width: 145px; margin: 0 2px; padding: 8px 4px; vertical-align: top;
+             white-space: nowrap; overflow: hidden;
+             border-radius: 14px;  border: 1px solid transparent; }
+.home-fact .fk { display: block; font-size: 11px; color: #b2bbe0; }
+.home-fact .fv { display: block; margin-top: 2px; font-size: 13px; font-weight: 700; }
+
+/* ---- signal page: two gauges, native arcs into the boxes ---- */
+.gauges { font-size: 0; text-align: center; padding: 6px 4px 2px; }
+.gauge { display: inline-block; width: 138px; height: 128px; vertical-align: top; }
+.gauge.sm { height: 106px; }      /* two rows (NSA / EN-DC) */
+
+/* qci / ambr (signal card, top-right) */
+.qa { float: right; text-align: right; font-size: 11px; line-height: 1.5; color: #b2bbe0; }
+.qa b { color: #f4f6ff; font-weight: 700; }
+
+/* per-carrier card */
+.ccd { padding: 8px 2px 6px; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.07); }
+.ccd.hsrhint { margin: 6px -5px 3px; padding: 8px 7px 7px; border-radius: 12px; overflow: hidden;
+               box-shadow: inset 3px 0 0 #84c4ff; border-top-color: rgba(167,139,250,0.36);
+               background: linear-gradient(135deg, rgba(139,92,246,0.24), rgba(74,35,112,0.12)); }
+.cb { font-size: 17px; font-weight: 700; }
+.cbw { font-size: 12px; color: #b2bbe0; }
+.cinfo { float: right; text-align: right; }
+.carfcn { display: block; font-size: 11px; color: #b2bbe0; }
+.cpci { display: block; font-size: 12px; color: #b2bbe0; }
+.cm { margin-top: 4px; font-size: 14px; }
+.cm .ml { font-size: 11px; color: #b2bbe0; margin-right: 4px; }
+.cm .ml2 { margin-left: 22px; }
+.cx { margin-top: 5px; font-size: 10px; line-height: 1.65; color: #b2bbe0; }
+.cx span { display: inline-block; margin: 0 7px 2px 0; padding: 1px 6px; border-radius: 8px;
+           background: rgba(255,255,255,0.07); color: #f4f6ff; }
+.cx.sigsrc { margin-top: 2px; }
+.q-good { color: #5ce6b0; font-weight: 700; }
+.q-mid  { color: #ffc766; font-weight: 700; }
+.q-bad  { color: #ff8f99; font-weight: 700; }
+.q-off  { color: #8f9bc9; font-weight: 700; }       /* configured but not active */
+.coff, .chsr { display: inline-block; height: 16px; line-height: 12px; font-size: 10px;
+        padding: 0 6px 2px; vertical-align: middle; box-sizing: border-box;
+        position: relative; top: -1px; }
+.coff { color: #b2bbe0; margin-left: 12px; border: 1px solid #8f9bc9; border-radius: 8px; }
+.chsr { color: #f4f6ff; margin-left: 8px; border: 1px solid rgba(196,181,253,0.7);
+        border-radius: 999px; background: rgba(124,58,237,0.76); }
+
+/* neighbour cells */
+.neigh-toggle { display: block; text-decoration: none; color: #f4f6ff; }
+.neigh-card { padding-bottom: 9px; }
+.nsrc { margin-left: 6px; font-size: 11px; font-weight: 600; color: #b2bbe0; }
+.nsec { margin-top: 8px; padding-top: 5px; font-size: 12px; font-weight: 900; color: #b2bbe0; }
+.nsec span { font-weight: 700; color: #8f9bc9; }
+.nhead, .nrow { font-size: 0; white-space: nowrap; }
+.nhead { height: 20px; line-height: 20px; margin-top: 4px; border-radius: 10px;
+         background: rgba(255,255,255,0.07); color: #b2bbe0; }
+.nhead span, .nrow span { display: inline-block; box-sizing: border-box; width: 25%; padding: 0 2px; text-align: center; overflow: hidden; font-size: 12px; }
+.nrow { height: 24px; line-height: 24px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.big { font-size: 26px; font-weight: 700; }
+.muted { color: #b2bbe0; font-weight: 400; }
+.val.sm { font-size: 11px; }
+
+/* ---- charts page ---- */
+.ctitle { font-size: 13px; font-weight: 700; overflow: hidden; padding-bottom: 6px; }
+.ctitle .unit { font-size: 11px; font-weight: 400; color: #b2bbe0; }
+.ctitle .r > span { margin-left: 8px; font-size: 11px; font-weight: 700; }
+.l3d { color: #5ce6b0; }
+/* chart placeholder: litehtml lays out the empty box, the host draws the
+   polyline natively into it (see draw_charts in htmlmain.c). */
+.chart { height: 66px; border-radius: 10px; background: rgba(0,0,0,0.22); }
+.chart.sm { height: 46px; }
+
+/* ---- two-column data grid with a centre divider ---- */
+.grid2 { width: 100%; border-collapse: collapse; }
+.grid2 td { width: 50%; padding: 5px 9px; font-size: 13px; vertical-align: middle; color: #b2bbe0; }
+.grid2 td b { color: #f4f6ff; font-weight: 700; }
+.grid2 td.gl { border-right: 1px solid rgba(255,255,255,0.08); }
+
+.memrow { font-size: 13px; padding: 7px 0 4px; margin-top: 2px; color: #b2bbe0; overflow: hidden;
+          border-top: 1px solid rgba(255,255,255,0.07); }
+.memrow .mv { float: right; }
+.memrow b { color: #f4f6ff; font-weight: 700; }
+.membar { height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 4px; background: rgba(255,255,255,0.10); }
+.membar .memfill { display: block; height: 100%; border-radius: 3px; background: #5ce6b0; }
+
+/* ---- preset buttons (selected = .aoff-on) ---- */
+.aoffs { overflow: hidden; padding-top: 3px; }
+.aoff, .aoff-on { display: inline-block; font-size: 12px; padding: 5px 10px; margin: 4px 5px 0 0;
+        border-radius: 12px; text-decoration: none; }
+.aoff { background: rgba(255,255,255,0.08); color: #f4f6ff; }
+.aoff-on { font-weight: 700; }
+/* colour swatch inside a chip (glass colours) */
+.swatch { display: inline-block; width: 10px; height: 10px; margin-right: 5px; border-radius: 5px;
+          vertical-align: middle; border: 1px solid rgba(255,255,255,0.35); }
+
+.resetbtn { display: block; text-align: center; }
+
+/* ---- segmented control ---- */
+.seg { display: table; table-layout: fixed; width: 100%; margin-top: 6px;
+       border-radius: 14px; overflow: hidden; background: rgba(255,255,255,0.08); }
+.segc { display: table-cell; text-align: center; font-size: 15px; padding: 11px 0;
+        text-decoration: none; white-space: nowrap; color: #f4f6ff; }
+.seg3 .segc { width: 33.33%; font-size: 14px; padding: 10px 0; }
+.seg4 .segc { width: 25%; }            /* explicit widths = equal cells */
+.seg5 .segc { width: 20%; font-size: 13px; padding: 10px 0; }
+.seg6 { margin-top: 6px; }
+.seg6 .segc { width: 16.66%; font-size: 13px; padding: 10px 0; }
+.segc.seg-on { font-weight: 700; border-radius: 14px; }
+
+/* tappable summary cards */
+.card.lockcard { display: block; text-decoration: none; color: #f4f6ff; }
+.lc-t { font-size: 15px; font-weight: 700; }
+.lc-b { font-size: 12px; color: #b2bbe0; margin-top: 4px; }
+.card.resetbtn2 { display: block; text-align: center; text-decoration: none; font-size: 14px; color: #ff8f99; }
+.card.valrow { display: block; text-decoration: none; color: #f4f6ff; overflow: hidden; }
+.valrow .vk { font-size: 14px; }
+.valrow .vv { float: right; font-size: 14px; font-weight: 700; }
+
+/* ---- second-level band-lock dialog ---- */
+body.mo { margin: 0; padding: 0; background: transparent; }   /* litehtml keeps a default margin here otherwise */
+.modal { position: absolute; left: 14px; right: 14px; top: 36px; bottom: 16px;
+         border-radius: 22px; padding: 14px; overflow: hidden;
+         background: #222b55; border: 1px solid rgba(255,255,255,0.12); color: #f4f6ff; }
+.mtitle { font-size: 17px; font-weight: 700; text-align: center; padding-bottom: 10px; }
+.mbands { text-align: center; }
+.bchip, .bchip-on { display: inline-block; width: 52px; vertical-align: top; text-align: center;
+        font-size: 14px; padding: 9px 0; margin: 5px 3px 0; border-radius: 12px; text-decoration: none;
+        border: 1px solid transparent; }
+.bchip { background: transparent; border-color: rgba(255,255,255,0.16); color: #f4f6ff; }
+.bchip-on { font-weight: 700; }
+.mbtns { position: absolute; left: 14px; right: 14px; bottom: 14px; overflow: hidden; }
+.mbtn2 { display: inline-block; width: 31%; text-align: center; font-size: 14px; padding: 11px 0;
+         border-radius: 14px; text-decoration: none; margin-right: 2%; font-weight: 700; }
+
+/* ---- toast (centred pill) ---- */
+.toast { position: absolute; left: 40px; right: 40px; top: 214px; text-align: center;
+         font-size: 15px; padding: 12px; border-radius: 22px;
+         background: #222b55; border: 1px solid rgba(255,255,255,0.14); color: #f4f6ff; }
+
+/* ---- brightness slider ---- */
+.srow { overflow: hidden; font-size: 13px; padding-bottom: 2px; }
+.srow .sval { float: right; color: #b2bbe0; }
+.slider { display: block; height: 14px; border-radius: 7px; margin: 3px 0 5px;
+          position: relative; text-decoration: none; overflow: hidden; background: rgba(255,255,255,0.10); }
+.slider .sfill { display: block; height: 100%; border-radius: 7px; }
+
+/* ---- connected device list ---- */
+.cli { overflow: hidden; padding: 5px 0; font-size: 13px; }
+.cli + .cli { border-top: 1px solid rgba(255,255,255,0.07); }
+.cli .cn { font-weight: 700; }
+.cli .cip { float: right; color: #b2bbe0; font-size: 12px; }
+
+/* sms list: collapsed tap-to-open rows, one preview line */
+.sms { display: block; padding: 9px 0; text-decoration: none; color: #f4f6ff; }
+.sms + .sms { border-top: 1px solid rgba(255,255,255,0.07); }
+.smsh { overflow: hidden; font-size: 12px; }
+.smsn { font-weight: 700; font-size: 14px; }
+.smsd { float: right; color: #b2bbe0; }
+.smsp { margin-top: 3px; font-size: 13px; color: #b2bbe0; overflow: hidden; white-space: nowrap; }
+
+/* sms detail dialog */
+.smsmdate { color: #b2bbe0; font-size: 12px; text-align: center; padding-bottom: 10px; }
+.smsmview { position: absolute; left: 14px; right: 14px; top: 72px; bottom: 67px; overflow: hidden; }
+.smsmbody { position: relative; margin-right: 4px; font-size: 15px; line-height: 1.5;
+            overflow-wrap: break-word; word-wrap: break-word; }
+.mfull { width: 100%; margin-right: 0; }
+
+/* ---- toggle rows (U30 green switches) ---- */
+.row { display: table; width: 100%; padding: 8px 0; text-decoration: none; color: #f4f6ff; }
+.row + .row { border-top: 1px solid rgba(255,255,255,0.07); }
+.row .lab { display: table-cell; vertical-align: middle; font-size: 14px; }
+.row .lab .st { display: block; font-size: 11px; color: #b2bbe0; margin-top: 1px; }
+.row .ctrl { display: table-cell; vertical-align: middle; text-align: right; width: 58px; }
+.sw { display: inline-block; width: 50px; height: 28px; border-radius: 14px;
+      position: relative; text-decoration: none; vertical-align: middle; }
+.sw.off { background: rgba(255,255,255,0.16); } .sw.on { background: #5ce6b0; }
+.sw .kn { position: absolute; top: 3px; width: 22px; height: 22px; border-radius: 11px; background: #ffffff; }
+.sw.off .kn { left: 3px; } .sw.on .kn { left: 25px; }
+
+/* ---- per-model differences: <body> carries dev-mu5250 or dev-mu5252 ---- */
+.dev-mu5252 .u60only { display: none; }
+.dev-mu5250 .tfonly { display: none; }
+/* auto brightness on: the level follows the sensor, so no slider */
+.slider.auto { display: none; }
+
+/* TopFlow modems (signal page): one block per modem */
+.mrow { padding: 7px 0 6px; border-top: 1px solid rgba(255,255,255,0.07); overflow: hidden; }
+.mh { overflow: hidden; height: 22px; line-height: 22px; }
+.mh .chip { font-size: 12px; height: 18px; line-height: 18px; padding: 0 8px; vertical-align: top; margin-top: 2px; }
+.mo { margin-left: 8px; font-size: 14px; font-weight: 700; vertical-align: top; }
+.mst { float: right; font-size: 12px; font-weight: 700; }
+.mm { margin-top: 3px; font-size: 14px; white-space: nowrap; overflow: hidden; }
+.mm .ml { font-size: 11px; color: #b2bbe0; margin-right: 4px; }
+.mm .ml2 { margin-left: 14px; }
+.mm .mb { float: right; font-size: 12px; color: #b2bbe0; }
+.mr { margin-top: 2px; font-size: 12px; color: #f4f6ff; }
+.mr .acc2 { margin-left: 10px; }
+
+/* TopFlow aggregation paths */
+.aggp { height: 26px; line-height: 25px; overflow: hidden; border-top: 1px solid rgba(255,255,255,0.07); font-size: 13px; }
+.aggp .ad { display: inline-block; width: 8px; height: 8px; margin: 0 8px 0 2px; border-radius: 4px; vertical-align: middle; }
+.aggp .ad.on { background: #5ce6b0; }
+.aggp .ad.off { background: #ff8f99; }
+.aggp .an { font-weight: 700; }
+.aggp .av { float: right; }
+.srow.cool2 { margin-top: 10px; }
+.cc-grid.cc2 { padding-top: 6px; }
+
+/* bottom spacer on long pages so the absolute dots don't cover the last card */
+.pgpad { height: 40px; }
+
+/* optional speedtest entry */
+.speed-home { display: block; margin: 8px 10px 0; padding: 13px 10px; border-radius: 16px; text-align: center; text-decoration: none; font-size: 17px; font-weight: 800;
+               border: 1px solid transparent; color: #f4f6ff; }
+.speed-home.on { background: rgba(255,255,255,0.10); }
+
+/* ---- function list: icon circle, name + description, chevron ---- */
+.func-grid { padding: 4px 10px 0; }
+.func-tile { display: block; margin-top: 8px; padding: 8px 14px 8px 8px; border-radius: 28px;
+             text-decoration: none; overflow: hidden; color: #f4f6ff;
+              border: 1px solid transparent; }
+.func-ic { float: left; width: 40px; height: 40px; line-height: 40px; margin-right: 12px;
+           border-radius: 20px; text-align: center; font-size: 18px; font-weight: 800;
+           background: rgba(255,255,255,0.10); }
+.func-go { float: right; height: 40px; line-height: 39px; font-size: 16px; color: #8f9bc9; }
+.func-name { display: block; padding-top: 1px; font-size: 16px; line-height: 22px; font-weight: 700; }
+.func-desc { display: block; font-size: 11px; line-height: 16px; color: #b2bbe0; }
+
+/* ---- control center (pulled sheet): round toggles, icons drawn natively ---- */
+.cc-grid { padding: 10px 10px 2px; font-size: 0; text-align: center; }
+.ccb { display: inline-block; width: 75px; text-decoration: none; color: #f4f6ff; vertical-align: top; }
+.ccc { display: block; width: 56px; height: 56px; margin: 0 auto; border-radius: 28px;  }
+.ccl { display: block; margin-top: 6px; font-size: 12px; color: #f4f6ff; white-space: nowrap; overflow: hidden; }
+.sheet-hint { display: none; margin-top: 14px; text-align: center; font-size: 11px; color: #8f9bc9; }
+/* a pulled sheet ({{SHEETCLASS}} = sheet) closes by the reverse pull, a page opened with act:sub by its back button */
+.sheet .sheet-hint { display: block; }
+.sheet .subback { display: none; }
+
+/* second-level page header: back pill + centred title */
+.subtop { display: block; height: 42px; line-height: 42px; margin: 4px 10px 0;
+          position: relative; overflow: hidden; }
+.subback { display: inline-block; box-sizing: border-box; min-width: 58px; height: 32px;
+           line-height: 32px; margin-top: 5px; padding: 0 12px; border-radius: 16px;
+           text-align: center; text-decoration: none; font-size: 14px; font-weight: 700;
+           vertical-align: top;  color: #f4f6ff; }
+.subname { position: absolute; left: 70px; right: 70px; top: 0; text-align: center;
+           font-size: 17px; font-weight: 700; overflow: hidden; white-space: nowrap; }
+.custom-page { margin: 0; padding: 0; }
+.custom-page > p { margin: 8px 10px; font-size: 14px; line-height: 1.35; color: #b2bbe0; }
+.func-note { margin: 6px 0 0; font-size: 13px; line-height: 1.35; color: #b2bbe0; }
+
+/* ---- bottom page dots ---- */
+.dots { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center; }
+.dots .dot { display: inline-block; width: 6px; height: 6px; margin: 0 3px; border-radius: 3px;
+             background: rgba(255,255,255,0.22); }
+.dots .dot.on { width: 16px; }
+.dots .dot.dk { background: rgba(30,30,36,0.35); }   /* a really light wallpaper behind */
+
+/* ---- lock screen (PIN pad) ---- */
+.lockwrap { padding-top: 8px; }
+.lock-title { text-align: center; font-size: 18px; font-weight: 700; padding: 20px 0 16px; }
+.pinbox { text-align: center; padding: 6px 0 8px; font-size: 0; }
+.pin-slots { display: inline-block; vertical-align: middle; }
+.pin-slots .ps { display: inline-block; width: 16px; height: 30px; margin: 0 9px;
+                 line-height: 30px; text-align: center; vertical-align: middle; }
+/* empty slot: hollow ring (outer circle + page-coloured inner hole) */
+.ring { display: inline-block; box-sizing: border-box; width: 16px; height: 16px; border-radius: 50%;
+        border: 3px solid #b2bbe0; vertical-align: middle; }
+.ring .ri { display: none; }
+.pin-slots .dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; vertical-align: middle; }
+.pin-del { display: inline-block; vertical-align: middle; margin-left: 16px; font-size: 14px;
+           text-decoration: none; padding: 7px 14px; border-radius: 16px;
+            color: #f4f6ff; }
+/* keypad: round keys */
+.keypad { width: 300px; margin: 16px auto 0; }
+.kprow { text-align: center; font-size: 0; margin-bottom: 10px; }
+.kpcell { display: inline-block; width: 98px; vertical-align: middle; }
+a.kp { display: inline-block; width: 66px; height: 66px; line-height: 65px; border-radius: 33px;
+       font-size: 26px; font-weight: 700; text-decoration: none; vertical-align: middle;
+        color: #f4f6ff; }
+a.kp.kpx { font-size: 15px; font-weight: 400; }   /* 取消 key */
+.lock-err { position: absolute; left: 48px; right: 48px; top: 210px; text-align: center;
+            font-size: 16px; font-weight: 700; padding: 12px; border-radius: 22px;
+            background: #ff8f99; color: #ffffff; }
+
+/* ---- power menu: a row of three glass discs (discs and glyphs drawn natively) ---- */
+.pm-head { padding-top: 112px; text-align: center; }
+.pm-title { font-size: 26px; font-weight: 700; }
+.pm-sub { margin-top: 6px; font-size: 13px; color: #b2bbe0; }
+.pm-row { margin-top: 40px; text-align: center; font-size: 0; }
+.pmbtn { display: inline-block; width: 100px; text-decoration: none; color: #f4f6ff; vertical-align: top; }
+.pmc { display: block; width: 76px; height: 76px; margin: 0 auto; }
+.pmlab { display: block; text-align: center; font-size: 14px; margin-top: 10px; color: #f4f6ff; }
+.pmbtn.armed .pmlab { font-weight: 700; color: #f4f6ff; }
+.pm-hint { margin-top: 34px; text-align: center; font-size: 12px; color: #8f9bc9; }
+
+/* ---- speedtest ---- */
+.st-home-panel { margin: 0; padding: 0 0 10px; }
+.st-card { margin: 8px 10px 0; padding: 10px; border-radius: 16px; overflow: hidden;
+            border: 1px solid transparent; }
+.st-gauge { text-align: center; padding-top: 12px; }
+.st-gauge-dial { border-radius: 92px; overflow: hidden; }
+.st-gauge-sub { margin-top: 8px; font-size: 14px; color: #b2bbe0; }
+.st-lines { padding: 9px 10px 10px; }
+.st-line-head { height: 23px; line-height: 22px; font-size: 14px; color: #b2bbe0; overflow: hidden; }
+.st-line-head b { float: right; font-size: 14px; color: #f4f6ff; }
+.st-line-chart { height: 44px; margin: 0 0 8px; border-radius: 10px; overflow: hidden; background: rgba(0,0,0,0.22); }
+.st-caption { margin: 8px 0 2px; font-size: 14px; font-weight: 700; color: #b2bbe0; }
+.stseg { text-align: center; }
+.stsegc { display: inline-block; box-sizing: border-box; width: 68px; margin: 5px 2px 0; padding: 8px 0; border-radius: 14px; text-align: center; text-decoration: none; font-size: 13px; font-weight: 700;
+          background: rgba(255,255,255,0.08); color: #f4f6ff; border: 1px solid rgba(255,255,255,0.10); }
+.stsegc.loop.on { background: #ffc766; color: #160c02; border-color: #ffc766; }
+.stloop-warn { margin: 8px 2px 0; padding: 8px 9px; border-radius: 12px; font-size: 12px; line-height: 1.35; text-align: center;
+               background: rgba(251,191,36,0.12); color: #fde3a1; border: 1px solid rgba(251,191,36,0.35); }
+.st-actionbar { margin: 10px 10px 0; }
+.stbtn { display: block; padding: 13px 0; border-radius: 24px; text-align: center; text-decoration: none; font-size: 19px; font-weight: 900; border: 1px solid transparent; }
+.stbtn.loop, .stbtn.stop { background: #ffc766; color: #160c02; border-color: #ffc766; }
+.stbtn.dis { background: rgba(255,255,255,0.10); color: #b2bbe0; border-color: rgba(255,255,255,0.10); }
+.st-log { padding: 10px 11px 11px; }
+.st-log .st-caption { margin-top: 0; margin-bottom: 7px; }
+.ststat { padding: 8px 10px; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 800;
+          background: rgba(0,0,0,0.22); color: #f4f6ff; border: 1px solid rgba(255,255,255,0.08); }
+.ststat.run { color: #7dd3fc; }
+.ststat.done { color: #5ce6b0; }
+.ststat.fail { color: #ff8f99; }
+.stres { margin-top: 8px; border-radius: 12px; overflow: hidden; }
+.strow { height: 24px; line-height: 23px; font-size: 13px; overflow: hidden; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.strow span { color: #b2bbe0; }
+.strow b { float: right; font-size: 13px; font-weight: 800; color: #f4f6ff; }
+.stempty { margin-top: 8px; padding: 10px; border-radius: 12px; text-align: center; font-size: 13px; color: #b2bbe0;
+           background: rgba(0,0,0,0.22); border: 1px solid rgba(255,255,255,0.08); }
+.stempty.bad { color: #ff8f99; }
+.sthint { margin: 8px 10px 0; padding: 9px 10px; border-radius: 14px; font-size: 12px; overflow: hidden; }
+.sthint.bad { background: rgba(248,113,113,0.12); color: #fecaca; border: 1px solid rgba(248,113,113,0.35); }
+.mono { font-family: monospace; font-size: 11px; }
+
+/* ================= 版式 =================
+   一套版式，两种材质：这里定位置、大小和圆角，glass.css 只换背景，两边永远对得上。
+   卡片圆角 24，左右离屏幕 12、内容再缩 14；卡片外面的小标题、说明、大数字也从 26 开始，和卡片里的字对齐。
+   按钮、分段、开关是胶囊。选中、打开、主要按钮只用主色 acc；红色只给删除、关机和出错。
+   图标颜色按类别（palette.py 的 FEAT），图表和小方块的颜色是哪张卡（c1 c2 c3）。 */
+body { background: #151a38; color: #f4f6ff; }
+body.mo { background: transparent; }
+a { color: #f4f6ff; text-decoration: none; }
+b { font-weight: 700; }
+.sbar { padding-left: 10px; background: transparent; }
+.hide { display: none; }
+.mut, .muted { color: #b2bbe0; font-weight: 400; }
+.q-good, .ok, .lv3 { color: #5ce6b0; } .q-mid, .lv1 { color: #ffc766; } .q-bad, .lv0 { color: #ff8f99; } .lv2 { color: #84c4ff; } .q-off { color: #8f9bc9; }
+
+/* 标题栏：返回是圆钮，标题靠左 */
+.subtop { height: 52px; line-height: 52px; margin: 0; padding: 0; }
+.subback { display: block; float: left; position: relative; width: auto; min-width: 0; height: 52px; line-height: 52px; margin: 0; padding: 0 12px 0 54px; border-radius: 0; text-align: left; font-size: 19px; font-weight: 700; color: #f4f6ff; white-space: nowrap; }
+.subback .bk { display: block; position: absolute; left: 12px; top: 9px; width: 34px; height: 34px; line-height: 34px; border-radius: 17px; background: #344077; text-align: center; font-size: 18px; }
+.sheet .subback { display: block; padding-left: 16px; }
+.sheet .subback .bk { display: none; }
+.subr { display: block; float: right; height: 52px; line-height: 52px; padding-right: 26px; font-size: 13px; font-weight: 400; color: #b2bbe0; }
+.subr a { display: block; height: 52px; padding: 0 26px 0 16px; margin-right: -26px; font-size: 14px; font-weight: 700; color: #84c4ff; }
+.ib { display: block; float: left; width: 64px; height: 52px; padding-left: 16px; font-size: 15px; color: #b2bbe0; }
+.subclr { display: block; float: right; width: 64px; height: 52px; line-height: 52px; text-align: center; font-size: 15px; font-weight: 700; color: #84c4ff; }
+.subname { left: 70px; right: 70px; font-size: 17px; line-height: 52px; font-weight: 700; }
+.cur { font-weight: 400; color: #4a68f2; }
+
+/* 成组的行 */
+.grp, .rows, .card, .list { display: block; margin: 0 12px 12px; padding: 0; border: 0; border-radius: 24px; background: #222b55; overflow: hidden; }
+.card, .rows, .list { padding: 0 14px; }
+.card { padding: 13px 14px; }
+.card.mdm { padding: 12px 14px 4px; }
+.group { padding: 2px 26px 7px; font-size: 13px; line-height: 18px; font-weight: 700; color: #b2bbe0; }
+.li { display: block; position: relative; height: 52px; line-height: 52px; margin: 0 14px; border-bottom: 1px solid #343f72; font-size: 15px; font-weight: 700; overflow: hidden; }
+.li.z, .dv.z, .kv.z, .pick.z, .dr.z { border-bottom: 0; }
+.grp .li:last-child, .grp .dv:last-child, .grp .pick:last-child, .grp .pickw:last-child .pick, .grp .kv:last-child, .grp .dr:last-child, .rows .row:last-child, .list .sms:last-child { border-bottom: 0; }
+.liv { float: right; height: 52px; line-height: 52px; font-size: 14px; font-weight: 400; color: #b2bbe0; }
+.go { font-size: 14px; padding-left: 4px; color: #8f9bc9; }
+.tic { display: block; float: left; width: 30px; height: 30px; line-height: 30px; margin: 11px 12px 0 0; border-radius: 9px; text-align: center; font-size: 18px; font-weight: 400; color: #ffffff; }
+.lic { display: block; float: left; font-size: 18px; margin-right: 10px; color: #ffc766; }
+.act2, .kv .act, .pe { color: #84c4ff; font-weight: 700; }
+.rows .row { padding: 10px 0; border-bottom: 1px solid #343f72; }
+.row + .row { border-top: 0; }
+.row .lab { padding-right: 8px; font-size: 15px; line-height: 21px; font-weight: 700; }
+.row .lab .st { margin-top: 1px; font-size: 12px; line-height: 17px; font-weight: 400; color: #b2bbe0; }
+.row .ctrl { width: 52px; text-align: left; }
+.sw { width: 52px; height: 30px; border-radius: 15px; }
+.sw.off { background: #46548f; } .sw.on { background: #4a68f2; }
+.sw .kn { top: 3px; width: 32px; height: 24px; border-radius: 12px; background: #ffffff; }
+.sw.off .kn { left: 3px; } .sw.on .kn { left: 17px; }
+.note { padding: 0 26px 12px; font-size: 12px; line-height: 18px; color: #b2bbe0; }
+.note.warn { color: #ffc766; }
+.busy { margin: 0 12px 12px; padding: 11px 14px; border-radius: 20px; background: #4a68f2; color: #ffffff; font-size: 13px; line-height: 18px; font-weight: 700; }
+.empty { padding: 26px 14px; text-align: center; font-size: 14px; line-height: 20px; color: #b2bbe0; }
+.blank { padding: 46px 24px 40px; text-align: center; font-size: 13px; line-height: 20px; color: #b2bbe0; }
+.blank b { display: block; margin: 12px 0 4px; font-size: 17px; line-height: 24px; color: #f4f6ff; }
+.blank .bi { color: #84c4ff; }
+.bi { display: block; height: 34px; line-height: 34px; font-size: 32px; }
+.pad { padding: 0 12px 12px; }
+
+/* 按钮、分段、方格 */
+.btn, .card.resetbtn2 { display: block; height: 46px; line-height: 46px; margin: 0 12px 12px; padding: 0; border: 0; border-radius: 23px; color: #f4f6ff; background: #344077; text-align: center; font-size: 15px; font-weight: 700; }
+.btn.fill { background: #4a68f2; color: #ffffff; }
+.btn.armed { background: #ffc766; color: #151a38; }
+.seg { margin-top: 10px; border: 0; border-radius: 21px; background: #344077; }
+.pad .seg { margin-top: 0; }
+.segc, .seg3 .segc, .seg4 .segc, .seg5 .segc, .seg6 .segc { font-size: 14px; line-height: 20px; padding: 11px 0; font-weight: 700; color: #f4f6ff; }
+.seg2 .segc { width: 50%; }
+.segc.seg-on { border-radius: 21px; background: #4a68f2; color: #ffffff; }
+.aoff-on, .stsegc.on, .stbtn, .bchip-on { background: #4a68f2; border-color: #4a68f2; color: #ffffff; }
+.srow { font-size: 15px; line-height: 21px; font-weight: 700; }
+.srow .sval { font-size: 14px; font-weight: 400; color: #b2bbe0; }
+.sec { padding: 9px 0 0; font-size: 12px; line-height: 17px; letter-spacing: 0; color: #b2bbe0; }
+.title { font-size: 15px; line-height: 21px; font-weight: 700; }
+.title .sub { font-size: 13px; color: #b2bbe0; }
+.chips2 { margin: 0 8px 8px; font-size: 0; }
+.chip2 { display: inline-block; width: 60px; height: 46px; vertical-align: top; }
+.chip2.c6 { width: 50px; }
+.chip2 span { display: block; height: 40px; line-height: 40px; margin: 0 3px; border-radius: 14px; background: #222b55; text-align: center; font-size: 15px; font-weight: 700; }
+.chip2.on span { background: #4a68f2; color: #ffffff; }
+.chip2.arm span { background: #ffc766; color: #151a38; }
+.tiles { margin: 0 8px 6px; font-size: 0; }
+.tile { display: inline-block; width: 101px; height: 60px; vertical-align: top; }
+.tile span { display: block; height: 52px; line-height: 52px; margin: 0 4px; border-radius: 16px; background: #222b55; text-align: center; font-size: 14px; font-weight: 700; }
+.trio { margin: 0 8px 12px; height: 76px; font-size: 0; }
+.trio a { display: block; float: left; width: 101px; }
+.trio a span { display: block; height: 76px; margin: 0 4px; border-radius: 24px; text-align: center; font-size: 14px; line-height: 20px; font-weight: 700; color: #ffffff; }
+.trio a span i { display: block; height: 38px; line-height: 48px; padding-top: 3px; font-style: normal; font-size: 22px; font-weight: 400; }
+
+/* 信号检测页整张卡片的颜色就是信号好坏 */
+.hero { display: block; position: relative; height: 150px; margin: 0 12px; border-radius: 28px; overflow: hidden; }
+.hero.qx { background: #344077; color: #f4f6ff; }
+.hk { display: block; position: absolute; left: 16px; top: 6px; font-size: 17px; line-height: 24px; font-weight: 700; }
+.num { display: block; position: absolute; left: 13px; top: 26px; font-size: 60px; line-height: 70px; font-weight: 700; white-space: nowrap; }
+.num i { font-style: normal; font-size: 16px; font-weight: 700; }
+.hb { display: block; position: absolute; right: 14px; top: 14px; width: 80px; height: 74px; }
+.hb span { display: block; position: absolute; bottom: 0; width: 12px; border-radius: 6px; }
+.hcells { display: block; position: absolute; left: 16px; right: 4px; top: 100px; height: 36px; font-size: 0; }
+.hcells .c { display: block; float: left; width: 55px; }
+.hcells .ck { display: block; font-size: 12px; line-height: 16px; font-weight: 400; }
+.hcells .cv { display: block; font-size: 14px; line-height: 19px; font-weight: 700; white-space: nowrap; }
+.nosig { display: block; text-align: center; padding-top: 34px; }
+.nosig b { display: block; font-size: 18px; line-height: 28px; margin-top: 6px; }
+/* 首页：三张卡一张一行，样子完全一样；下面是网速。信号好坏只染信号格和读数，卡的颜色只染方块和用量条。
+   上下的空和左右一样都是 12：状态栏的字、三张卡 32–276、网速 288–398、底栏 410–468。没有套餐就没有用量条（.np），两行字居中 */
+.hcs { height: 243px; margin: 6px 12px 0; padding: 0 0 1px; border-radius: 24px; background: #222b55; color: #f4f6ff; overflow: hidden; }
+.hc { display: block; position: relative; height: 69px; margin: 0 14px; padding: 11px 0 0; border-top: 1px solid #343f72; color: #f4f6ff; }
+.hc.np { height: 63px; padding-top: 17px; }
+.hc:first-child { border-top-color: transparent; }
+.hra { display: block; height: 24px; line-height: 24px; font-size: 15px; white-space: nowrap; overflow: hidden; }
+.ho { margin-left: 7px; font-size: 14px; font-weight: 700; }
+.ho .opl { font-size: 20px; }
+.hb2 { margin-left: 7px; font-size: 12px; color: #b2bbe0; }
+.hv { display: block; float: right; width: 68px; text-align: right; font-size: 11px; color: #b2bbe0; }
+.hv b { font-size: 17px; } .hv.hvs { width: auto; font-size: 13px; }
+.hs3, .hs2, .hs1, .hs0 { display: block; float: right; position: relative; width: 28px; height: 20px; }
+.hs3 i, .hs2 i, .hs1 i, .hs0 i { display: block; position: absolute; bottom: 0; width: 4px; border-radius: 2px; }
+.hs3 i { background: #5ce6b0; } .hs2 i { background: #84c4ff; } .hs1 i { background: #ffc766; } .hs0 i { background: #ff8f99; }
+.hcs .hc i.un { background: rgba(255,255,255,0.18); }
+.hv .lv3 { color: #5ce6b0; } .hv .lv2 { color: #84c4ff; } .hv .lv1, .hv.lv1 { color: #ffc766; } .hv .lv0 { color: #ff8f99; }
+.hrb { display: block; height: 20px; line-height: 20px; margin-top: 2px; font-size: 13px; color: #b2bbe0; white-space: nowrap; overflow: hidden; }
+.hrb b { color: #f4f6ff; font-size: 14px; }
+.hrr { display: block; float: right; } .hrr.over { color: #ff8f99; font-weight: 700; }
+.tbar { display: block; height: 4px; margin: 7px 0 0; border-radius: 2px; background: rgba(255,255,255,0.18); }
+.tbar i { display: block; height: 4px; border-radius: 2px; background: #4a68f2; }
+.tbar i.k1 { background: #6b86ff; } .tbar i.k2 { background: #ee6c25; } .tbar i.k3 { background: #16a9ba; }
+.main { position: absolute; left: 0; right: 0; top: 288px; bottom: 0; }
+.net { display: block; position: relative; height: 110px; margin: 0 12px; border-radius: 24px; background: #222b55; overflow: hidden; }
+.nk { display: block; height: 18px; padding: 10px 14px 0; font-size: 12px; line-height: 18px; color: #b2bbe0; }
+.nr { display: block; float: right; }
+.rate { display: block; height: 28px; line-height: 28px; margin: 0 14px; overflow: hidden; font-size: 18px; font-weight: 700; white-space: nowrap; }
+.dn1 { color: #84c4ff; } .up1 { color: #ff9340; }
+.rate .up { display: block; float: right; }
+.net .chart { display: block; position: absolute; left: 14px; right: 14px; bottom: 12px; height: 38px; margin: 0; border-radius: 0; background: transparent; }
+.alert { display: block; height: 34px; line-height: 34px; margin: 12px 12px 0; padding: 0 14px; border-radius: 17px; background: #ffc766; color: #151a38; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.alert .ai { display: block; float: left; font-size: 17px; margin-right: 8px; }
+.alert .am { float: right; font-weight: 400; }
+.roomy .alert { display: none; }
+/* 有提醒时三张卡和网速各让一点，空还是 12：三张卡 32–250、网速 262–352、提醒 364–398 */
+.tight .hcs { height: 216px; padding: 1px 0; } .tight .hc { height: 63px; padding-top: 8px; } .tight .hc.np { height: 58px; padding-top: 13px; } .tight .hrb { margin-top: 1px; } .tight .tbar { margin-top: 5px; }
+.tight .main { top: 262px; } .tight .net { height: 90px; } .tight .nk { padding-top: 7px; } .tight .net .chart { height: 27px; bottom: 10px; }
+.home .dots { display: none; }
+.nav { display: none; }
+.dots + .nav { display: block; }
+.nav { position: absolute; left: 12px; bottom: 12px; padding-left: 6px; width: 290px; height: 58px; border-radius: 29px; background: #344077; }
+.nav .n { display: block; float: left; position: relative; width: 57px; height: 58px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; }
+.nav .ni { display: block; height: 30px; line-height: 38px; padding-top: 3px; font-size: 22px; font-weight: 400; }
+.badge { display: block; position: absolute; left: 33px; top: 5px; min-width: 8px; height: 16px; line-height: 16px; padding: 0 4px; border-radius: 8px; background: #e0314b; color: #ffffff; font-size: 11px; font-weight: 700; text-align: center; }
+
+/* 三路网络 */
+.mdm .title { padding: 0 0 6px; }
+.mrow { padding: 9px 0; border-top: 1px solid #343f72; }
+.mh .chip { height: 22px; line-height: 22px; padding: 0; margin: 0; border-radius: 0; background: transparent; color: #f4f6ff; font-size: 15px; font-weight: 700; }
+.mo { font-size: 15px; }
+.bsr { font-size: 13px; }
+.mm { margin-top: 2px; font-size: 15px; line-height: 21px; }
+.mr { font-size: 12px; line-height: 17px; color: #b2bbe0; }
+.mr .acc { color: #84c4ff; } .mr .acc2 { color: #ff9340; }
+.ccd { border-top: 1px solid #343f72; }
+.cm span { font-weight: 700; } .cm .ml { font-weight: 400; }
+.aggp { height: 40px; line-height: 40px; border-top: 1px solid #343f72; font-size: 14px; }
+.aggp .ad.on { background: #5ce6b0; } .aggp .ad.off { background: #ff8f99; }
+
+/* 设备、详情 */
+.kv { margin: 0 14px; padding: 11px 0; border-bottom: 1px solid #343f72; overflow: hidden; }
+.kv .ck, .duo .ck { display: block; font-size: 12px; line-height: 17px; color: #b2bbe0; }
+.kv .cv, .kv .cvs { display: block; font-size: 16px; line-height: 23px; font-weight: 700; }
+.kv .act { float: right; height: 40px; line-height: 40px; padding-left: 18px; font-size: 14px; }
+.dv { display: block; position: relative; height: 38px; margin: 0 14px; padding: 9px 24px 9px 50px; border-bottom: 1px solid #343f72; }
+.dv.nd { padding-left: 0; padding-right: 60px; }
+.dic { display: block; position: absolute; left: 0; top: 10px; width: 36px; height: 36px; line-height: 36px; border-radius: 12px; background: #0e9fb0; color: #ffffff; text-align: center; font-size: 20px; font-weight: 400; }
+.dgo { display: block; position: absolute; right: 0; top: 0; height: 56px; line-height: 56px; font-size: 14px; color: #8f9bc9; }
+.dgo2 { display: block; position: absolute; right: 0; top: 0; height: 56px; line-height: 56px; font-size: 14px; font-weight: 700; color: #84c4ff; }
+.dn { display: block; font-size: 15px; line-height: 21px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.di { display: block; font-size: 12px; line-height: 17px; color: #b2bbe0; white-space: nowrap; overflow: hidden; }
+.who { position: relative; height: 56px; margin: 0 26px 12px; }
+.who .dic { top: 0; width: 56px; height: 56px; line-height: 56px; border-radius: 18px; font-size: 32px; }
+.wn { display: block; padding-left: 70px; font-size: 19px; line-height: 56px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.dic.es { background: #7e5bff; } .dic.es.idle { background: #344077; color: #b2bbe0; }
+.wn.two { line-height: 25px; padding-top: 4px; }
+.wn.two i { display: block; font-style: normal; font-size: 13px; line-height: 20px; font-weight: 400; color: #b2bbe0; }
+.bar.go2 { margin: 10px 0 0; } .bar.go2 .f { background: #4a68f2; }
+.sec.msg { font-size: 14px; line-height: 21px; color: #f4f6ff; }
+.alert2 { display: block; height: 44px; line-height: 44px; margin: 0 12px 12px; padding: 0 14px; border-radius: 22px; background: #ffc766; color: #151a38; font-size: 14px; font-weight: 700; overflow: hidden; }
+.alert2 .am { float: right; } .alert2 .ai { float: left; font-size: 18px; margin-right: 8px; }
+.duo { height: 40px; margin: 0 14px; padding: 10px 0 2px; font-size: 0; overflow: hidden; }
+.duo .dc { display: block; float: left; width: 134px; }
+.duo .dc.w2 { width: 268px; }
+.duo .cvs { display: block; font-size: 15px; line-height: 23px; font-weight: 700; white-space: nowrap; }
+.duo.tri .dc { width: 89px; }
+.dend { height: 10px; }
+.pick.no, .pick.no .di { color: #8f9bc9; }
+.pickw { position: relative; }
+.pick { display: block; position: relative; height: 38px; margin: 0 14px; padding: 9px 36px 9px 0; border-bottom: 1px solid #343f72; }
+.pickw .pick { padding-right: 92px; }
+.dot2 { display: block; position: absolute; right: 0; top: 17px; width: 18px; height: 18px; border: 2px solid #8f9bc9; border-radius: 11px; }
+.dot2.on { width: 8px; height: 8px; border: 7px solid #4a68f2; background: #ffffff; }
+.pe { display: block; position: absolute; right: 44px; top: 0; width: 56px; height: 56px; line-height: 56px; text-align: center; font-size: 14px; }
+.pe.del { color: #ff8f99; }
+.rec { display: inline-block; height: 17px; line-height: 17px; margin-left: 8px; padding: 0 6px; border-radius: 6px; background: #344077; font-size: 11px; font-weight: 700; color: #84c4ff; vertical-align: middle; }
+
+/* 大数字、流量、找信号 */
+.big { margin: 0 26px 14px; padding: 0; font-size: 13px; font-weight: 400; }
+.big .r { float: right; }
+.big .k { display: block; font-size: 13px; line-height: 18px; color: #b2bbe0; }
+.big .v { display: block; font-size: 50px; line-height: 58px; font-weight: 700; white-space: nowrap; }
+.big .v i { font-style: normal; font-size: 16px; color: #b2bbe0; }
+.big .s { display: block; font-size: 14px; line-height: 20px; font-weight: 700; }
+.big .s .r, .big .s.mut { color: #b2bbe0; font-weight: 400; }
+.bar { display: block; position: relative; height: 12px; margin: 6px 0 9px; border-radius: 6px; background: #344077; overflow: hidden; }
+.bar .f { display: block; position: absolute; left: 0; top: 0; height: 12px; border-radius: 6px; background: #4a68f2; }
+.bars { height: 110px; margin-top: 8px; }
+.dr { height: 40px; line-height: 40px; margin: 0 14px; border-bottom: 1px solid #343f72; font-size: 14px; }
+.liv2 { float: right; font-weight: 700; }
+.days { margin: 0 6px; font-size: 0; }
+.days a { display: inline-block; width: 44px; height: 50px; text-align: center; }
+.days a span { display: block; width: 40px; height: 40px; line-height: 40px; margin: 5px 2px; border-radius: 14px; background: #222b55; font-size: 15px; font-weight: 700; }
+.days a.on span { background: #4a68f2; color: #ffffff; }
+.ctitle { font-size: 14px; line-height: 20px; }
+.chart { height: 66px; border-radius: 12px; background: #344077; }
+.hist { height: 66px; }
+.hero.find { height: 188px; }
+.find .subtop { position: absolute; left: 0; top: 0; width: 296px; }
+.find .subback .bk { left: 8px; top: 8px; } .find .subback { padding-left: 50px; }
+.find .hk { top: 50px; }
+.find .num { top: 68px; }
+.find .hb { top: 58px; }
+.find .hs { display: block; position: absolute; left: 16px; top: 142px; font-size: 15px; line-height: 20px; font-weight: 700; }
+.fmain { position: relative; padding: 12px 0 14px; }
+.fop { margin-left: 8px; font-size: 14px; font-weight: 400; color: #b2bbe0; }
+
+/* 输入 */
+.iv { margin: 2px 12px 0; padding: 11px 12px; min-height: 24px; border: 2px solid #4a68f2; border-radius: 20px; background: #222b55; color: #f4f6ff; font-size: 18px; line-height: 24px; font-weight: 700; word-break: break-all; }
+.iv .u { float: right; font-size: 15px; font-weight: 400; color: #b2bbe0; }
+.ih { padding: 8px 26px 0; height: 34px; font-size: 13px; line-height: 17px; color: #b2bbe0; overflow: hidden; }
+.ih .r { float: right; padding-left: 10px; }
+.ih .q-bad { font-weight: 700; }
+.ih .py { font-size: 15px; font-weight: 700; color: #f4f6ff; }
+.keys { position: absolute; left: 0; right: 0; bottom: 4px; }
+.kb { width: 320px; font-size: 0; text-align: center; }
+.kb a { display: inline-block; width: 32px; height: 50px; vertical-align: top; }
+.kb a span { display: block; height: 44px; line-height: 43px; margin: 3px 2px; border-radius: 10px; background: #344077; text-align: center; font-size: 19px; font-weight: 700; }
+.kb a.fn { width: 46px; }
+.kb a.fn span { background: #222b55; color: #b2bbe0; font-size: 13px; }
+.kb a.fn.on span { background: #4a68f2; color: #ffffff; }
+.kb a.sym { width: 64px; } .kb a.sp { width: 160px; } .kb a.ok { width: 96px; } .kb a.okw { width: 320px; }
+.kb a.sym span { background: #222b55; color: #b2bbe0; font-size: 14px; }
+.kb a.sp span { font-size: 14px; color: #b2bbe0; }
+.kb a.ok span, .kb a.okw span { background: #4a68f2; color: #ffffff; font-size: 16px; }
+.kb a.okw span { margin: 3px 8px; }
+.kn3 a { width: 104px; height: 60px; }
+.kn3 a span { height: 54px; line-height: 53px; margin: 3px; border-radius: 16px; font-size: 24px; }
+.kn3 a.fn { width: 104px; }
+.kn3 a.fn span { font-size: 15px; }
+.kb a.zh { width: 40px; } .kb a.zh span { background: #222b55; color: #b2bbe0; font-size: 15px; }
+.kb a.zh.on span { background: #84c4ff; color: #151a38; }
+.kb a.sp.sz { width: 120px; }
+.cb { width: 320px; height: 42px; font-size: 0; background: #222b55; overflow: hidden; }
+.cb a { display: inline-block; height: 42px; line-height: 41px; text-align: center; vertical-align: top; }
+.cb .cc { font-size: 19px; font-weight: 700; }
+.cb .ca { width: 36px; font-size: 18px; color: #b2bbe0; }
+.cb .cz { display: inline-block; height: 42px; line-height: 42px; font-size: 14px; color: #b2bbe0; }
+.ccd .cb { width: auto; height: auto; background: transparent; font-size: 16px; overflow: visible; }
+
+/* 短信 */
+.sms { position: relative; padding: 10px 0 10px 16px; border-bottom: 1px solid #343f72; }
+.sms + .sms { border-top: 0; }
+.smsh { line-height: 21px; }
+.smsn { font-size: 15px; }
+.smsd { font-size: 12px; color: #b2bbe0; }
+.smsp { margin-top: 1px; font-size: 13px; line-height: 19px; color: #b2bbe0; }
+.sms.un .smsp { color: #f4f6ff; }
+.undot { display: none; }
+.sms.un .undot { display: block; position: absolute; left: 0; top: 17px; width: 8px; height: 8px; border-radius: 4px; background: #84c4ff; }
+.sheet1 { position: absolute; left: 0; right: 0; top: 26px; bottom: 0; background: #151a38; color: #f4f6ff; }
+.sheet1 .smsmview { left: 26px; right: 18px; top: 58px; bottom: 78px; }
+.sheet1 .smsmbody { color: #f4f6ff; font-size: 17px; line-height: 28px; font-weight: 400; }
+.smsmt { font-size: 13px; line-height: 22px; color: #b2bbe0; }
+.two2 { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 46px; }
+.two2 .btn { display: block; width: 144px; margin: 0; }
+.h1 { float: left; } .h2 { float: right; }
+
+/* 频段弹窗 */
+.modal { left: 12px; right: 12px; top: 58px; bottom: auto; padding: 16px 14px 14px; border: 0; border-radius: 24px; background: #222b55; color: #f4f6ff; }
+.modal .mtitle { padding-bottom: 12px; font-size: 18px; line-height: 24px; font-weight: 700; text-align: left; color: #f4f6ff; }
+.mbands { margin-right: -8px; text-align: left; font-size: 0; }
+.bchip, .bchip-on { box-sizing: border-box; width: 60px; height: 40px; line-height: 40px; margin: 0 8px 8px 0; padding: 0; border: 0; border-radius: 14px; font-size: 14px; font-weight: 700; }
+.bchip { background: #344077; color: #f4f6ff; }
+.mbtns { position: relative; left: 0; right: 0; bottom: 0; height: 48px; margin-top: 8px; font-size: 0; overflow: visible; }
+.mbtn2 { box-sizing: border-box; width: 84px; height: 48px; line-height: 48px; margin: 0 8px 0 0; padding: 0; border: 0; border-radius: 24px; background: #344077; color: #f4f6ff; font-size: 15px; font-weight: 700; }
+.mbtn2.prim { margin-right: 0; background: #4a68f2; color: #ffffff; }
+
+/* 亮度、底色 */
+.slider { position: relative; height: 26px; margin: 8px 0 0; background: transparent; border-radius: 0; overflow: visible; }
+.slider .trk { display: block; position: absolute; left: 0; right: 0; top: 9px; height: 8px; border-radius: 4px; background: #344077; }
+.slider .sfill { position: absolute; left: 0; top: 9px; height: 8px; border-radius: 4px; background: #4a68f2; }
+.slider .knb { display: block; position: absolute; right: -11px; top: -7px; width: 14px; height: 14px; border: 4px solid #4a68f2; border-radius: 11px; background: #ffffff; }
+.swr { height: 62px; padding: 10px 0 0; font-size: 0; }
+.swr a { display: block; float: left; width: 84px; height: 62px; text-align: center; font-size: 13px; line-height: 20px; font-weight: 700; }
+.swr .sd { display: block; position: relative; width: 48px; height: 32px; margin: 0 auto 6px; border-radius: 11px; border: 2px solid #222b55; }
+.swr .sd i { display: block; position: absolute; left: 8px; top: 10px; width: 12px; height: 12px; border-radius: 6px; }
+.swr .sd i + i { left: 26px; }
+.th-ocean .s1 .sd, .th-sunset .s2 .sd, .th-violet .s3 .sd { border-color: #84c4ff; }
+
+/* 快捷开关、电源、锁屏 */
+.cc-grid { padding: 2px 12px 0; }
+.ccb { width: 92px; margin-bottom: 12px; }
+.ccc { box-sizing: border-box; width: 64px; height: 64px; border-radius: 22px; background: #344077; }
+.ccb.on .ccc { background: #4a68f2; }
+.ccl { font-size: 13px; line-height: 18px; color: #f4f6ff; }
+.sheet-hint { font-size: 12px; color: #b2bbe0; margin-top: 4px; }
+.pm-head { padding: 64px 0 24px; text-align: center; }
+.pm-title { font-size: 22px; line-height: 30px; font-weight: 700; }
+.pm-sub { font-size: 14px; line-height: 20px; color: #b2bbe0; }
+.pm-hint { text-align: center; font-size: 13px; color: #b2bbe0; margin-top: 10px; }
+.pwr { display: block; width: auto; height: 130px; margin: 0; padding: 0 12px; font-size: 0; }
+.pwr .pc { display: block; float: left; width: 144px; padding: 0; margin: 0; }
+.pwr .pc + .pc { float: right; }
+.pwr .pb { display: block; width: 144px; height: 118px; line-height: 22px; border: 0; border-radius: 28px; text-align: center; font-size: 17px; font-weight: 700; color: #ffffff; }
+.pwr .pb i { display: block; height: 62px; line-height: 76px; font-style: normal; font-size: 32px; font-weight: 400; }
+.pwr .pb.armed { background: #ffc766; color: #1a1430; }
+a.kp { width: 90px; height: 62px; line-height: 61px; border-radius: 20px; background: #222b55; font-size: 26px; font-weight: 700; color: #f4f6ff; }
+a.kp.kpx { background: transparent; font-size: 16px; color: #b2bbe0; }
+.kprow { margin-bottom: 8px; }
+.lock-title { font-size: 19px; }
+.ring { border-color: #8f9bc9; }
+.pin-slots .dot { background: #4a68f2; }
+.pin-del { border-radius: 12px; border: 0; background: #344077; }
+.lock-err { top: 52px; height: 38px; line-height: 38px; padding: 0; border-radius: 19px; background: #ff8f99; color: #151a38; }
+
+/* 其余程序自带的页面 */
+.qr { width: 188px; height: 188px; margin: 2px auto 10px; border-radius: 24px; background: #ffffff; }
+.qrc { padding-bottom: 14px; text-align: center; font-size: 13px; line-height: 18px; color: #b2bbe0; }
+.grid2 td { padding: 6px 0; font-size: 14px; }
+.grid2 td.gl { border-right: 0; }
+.st-card { margin: 0 12px 12px; padding: 13px 14px; border: 0; border-radius: 24px; background: #222b55; }
+.stsegc { border: 0; border-radius: 18px; background: #344077; color: #f4f6ff; }
+.stbtn { border-radius: 23px; }
+.func-tile { display: block; height: 52px; margin: 0 12px 8px; padding: 0 14px; border: 0; border-radius: 24px; background: #222b55; }
+.func-ic, .func-desc { display: none; }
+.func-name { padding: 0; font-size: 15px; line-height: 52px; }
+.func-go { height: 52px; line-height: 52px; }
+
+.big.near .bar .f { background: #ffc766; } .big.near .v { color: #ffc766; }
+.big.over .bar .f { background: #ff8f99; } .big.over .v { color: #ff8f99; }
+.lamp { display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 5px; background: #8f9bc9; }
+.lamp.lg { background: #5ce6b0; } .lamp.ly { background: #ffc766; } .lamp.lr { background: #ff8f99; }
+.lgr { position: relative; margin: 0 14px; padding: 9px 0 9px 52px; font-size: 14px; line-height: 20px; border-bottom: 1px solid #343f72; }
+.grp .lgr:last-child { border-bottom: 0; }
+.lgt { display: block; position: absolute; left: 0; top: 9px; color: #b2bbe0; }
+.bsr { margin: 0 12px 12px; padding: 11px 14px; border-radius: 24px; background: #222b55; font-size: 15px; line-height: 22px; }
+.bsr .r { float: right; font-size: 13px; color: #b2bbe0; } .bsr.on > div > .r { color: #5ce6b0; }
+.bsd { font-size: 13px; line-height: 20px; color: #b2bbe0; }
+.big .v.pxn { font-size: 24px; line-height: 38px; }
+.prow { position: relative; margin: 0 14px; padding: 10px 0; border-bottom: 1px solid #343f72; }
+.grp .prow:last-child { border-bottom: 0; }
+.prk { display: block; font-size: 13px; line-height: 18px; color: #b2bbe0; } .prv { display: block; font-size: 15px; line-height: 22px; font-weight: 700; }
+
+/* 网络数据（内容来自 topflow-linkd） */
+.sd .li { height: auto; min-height: 20px; line-height: 20px; padding: 14px 0; }
+.sd .lit { display: block; margin-right: 76px; }
+.sd .lit .st { display: block; margin-right: -60px; font-size: 12px; line-height: 17px; font-weight: 400; color: #b2bbe0; }
+.sd .liv { position: absolute; right: 0; top: 14px; height: 20px; line-height: 20px; }
+.sd .meter { display: block; height: 4px; margin: -5px 14px 6px; border-radius: 2px; background: #344077; overflow: hidden; }
+.sd .meter span { display: block; height: 4px; border-radius: 2px; background: #4a68f2; }
+.sd .bars { height: 52px; margin: 0 12px; padding: 12px 14px 0; border-radius: 24px 24px 0 0; background: #222b55; font-size: 0; line-height: 0; white-space: nowrap; }
+.sd .bars .bar { display: inline-block; position: static; vertical-align: bottom; width: 9px; margin: 0 2px 0 0; border-radius: 2px; background: #4a68f2; overflow: hidden; }
+.sd .b30 .bar, .sd .b28 .bar, .sd .b29 .bar, .sd .b31 .bar { width: 7px; margin-right: 1px; } .sd .b42 .bar { width: 5px; margin-right: 1px; } .sd .b48 .bar { width: 4px; margin-right: 1px; }
+.sd .k1 .bar { background: #6b86ff; } .sd .k2 .bar { background: #ee6c25; } .sd .k3 .bar { background: #16a9ba; }     /* 哪张卡的图 */
+.sd .k1 span { background: #6b86ff; } .sd .k2 span { background: #ee6c25; } .sd .k3 span { background: #16a9ba; }
+.sd .bars .bar.bar-no { background: #344077; }
+.sd .barx { display: block; margin: 0 12px 12px; padding: 4px 14px 11px; border-radius: 0 0 24px 24px; background: #222b55; font-size: 11px; line-height: 15px; color: #b2bbe0; }
+.sd .barx span + span { float: right; }
+.sd .grp .bars, .sd .grp .barx { margin: 0; border-radius: 0; }
+.sd .li.w .lit { margin-right: 122px; }
+.sd .li.w .lit .st { margin-right: 0; }
+.sd .li.f .lit, .sd .li.f .lit .st { margin-right: 0; }
+.sd .liv.ink { color: #f4f6ff; font-weight: 700; }
+.sd .liv .opl, .sd .lit .opl, .sd .sec .opl { font-size: 18px; margin: 0 2px 0 5px; }
+.sd .dn .opl { width: auto; min-width: 1em; font-size: 18px; margin: 0 2px 0 6px; }
+.wk .opl { font-size: 18px; margin-right: 6px; }
+.sd .card .q-bad { color: #ff8f99; }
+.sd .card .q-warn { color: #ffc766; }
+/* 卡的颜色，在“卡 1”前面 */
+.cq { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 3px; vertical-align: middle; }
+.cq.k1 { background: #6b86ff; } .cq.k2 { background: #ee6c25; } .cq.k3 { background: #16a9ba; }
+/* a carrier's mark in place of its name (logos/, drawn by html_view.cpp) */
+.opl { display: inline-block; font-size: 22px; width: 1em; height: 1em; vertical-align: middle; }
+.mn .opl { font-size: 18px; }
+.pick .opl { width: 34px; margin-right: 8px; }
+.lab .opl { font-size: 18px; margin: 0 2px 0 5px; }
+.srow .opl { margin-right: 6px; }
+.di .opl { font-size: 18px; margin: 1px 0; vertical-align: top; }
+.mh .opl { font-size: 20px; margin: 1px 0 0 8px; vertical-align: top; }
+.hero.q0 { background: linear-gradient(180deg, #ff9f90, #ff6682); color: #3d0512; }
+.q0 .hb span { background: #3d0512; }
+
+.q0 .subback { color: #3d0512; }
+.q0 .subback .bk { background: rgba(61,5,18,0.14); }
+.q0 .hb .un { background: rgba(61,5,18,0.2); }
+.hero.q1 { background: linear-gradient(180deg, #ffd670, #ff9f5e); color: #3a1a00; }
+.q1 .hb span { background: #3a1a00; }
+
+.q1 .subback { color: #3a1a00; }
+.q1 .subback .bk { background: rgba(58,26,0,0.14); }
+.q1 .hb .un { background: rgba(58,26,0,0.2); }
+.hero.q2 { background: linear-gradient(180deg, #86cdff, #6f93ff); color: #0a1440; }
+.q2 .hb span { background: #0a1440; }
+
+.q2 .subback { color: #0a1440; }
+.q2 .subback .bk { background: rgba(10,20,64,0.14); }
+.q2 .hb .un { background: rgba(10,20,64,0.2); }
+.hero.q3 { background: linear-gradient(180deg, #63e8b4, #2bc9c6); color: #04241f; }
+.q3 .hb span { background: #04241f; }
+
+.q3 .subback { color: #04241f; }
+.q3 .subback .bk { background: rgba(4,36,31,0.14); }
+.q3 .hb .un { background: rgba(4,36,31,0.2); }
+.h-net { background: #3d7bff; }
+.h-sim { background: #7e5bff; }
+.h-data { background: #ee6c25; }
+.h-wifi { background: #0e9fb0; }
+.h-route { background: #dc4f96; }
+.h-sms { background: #1fa35e; }
+.h-power { background: #1fa35e; }
+.h-sys { background: #64719a; }
+.h-off { background: #f0475a; }
+
+/* ================= 玻璃（iOS 27 风格）=================
+   只在有壁纸时生效（<body> 带 wp）。url(glass) 是屏幕程序自己的液态玻璃：
+   下面的壁纸模糊后透出来，边上有亮边。
+   这里只写材质，不写位置、大小、圆角和选中的颜色：那些在 layout.css，两种风格共用。 */
+body.wp { background: #151a38 url(wallpaper); }
+.wp .grp, .wp .rows, .wp .card, .wp .list, .wp .chart, .wp .net, .wp .hcs, .wp .seg, .wp .btn, .wp .mdm, .wp .nav, .wp .bsr, .wp .st-card, .wp .func-tile, .wp .subback .bk { background: url(glass); border-color: transparent; }
+.wp .li, .wp .kv, .wp .dv, .wp .pick, .wp .rows .row, .wp .mrow, .wp .dr, .wp .sms, .wp .prow, .wp .lgr, .wp .hc, .wp .ccd, .wp .aggp { border-color: rgba(255,255,255,0.13); }
+.wp .note, .wp .group { color: #f4f6ff; }
+.wp .btn.fill, .wp .segc.seg-on { background: #4a68f2; color: #ffffff; }
+.wp .btn.armed { background: #ffc766; color: #151a38; }
+.wp .sw.off { background: rgba(120,120,128,0.42); }
+.wp .find .subback .bk { background: rgba(255,255,255,0.34); }
+.wp .home .chart, .home.wp .chart, .wp .net .chart, .wp .card .chart { background: transparent; }
+/* 图表、数字格、基站记录：和卡片一样透出壁纸 */
+.wp .bars, .wp .barx { background: rgba(255,255,255,0.10); } .wp .grp .bars, .wp .grp .barx { background: transparent; }
+.wp .bars .bar.bar-no, .wp .slider .trk, .wp .sd .meter { background: rgba(255,255,255,0.20); }
+.wp .days a span, .wp .chip2 span, .wp .tile span, .wp .bchip, .wp .bar { background: rgba(255,255,255,0.12); }
+.wp .days a.on span, .wp .chip2.on span { background: #4a68f2; color: #ffffff; } .wp .chip2.arm span { background: #ffc766; color: #151a38; }
+.wp .aoff-on, .wp .bchip-on { background: #4a68f2; }

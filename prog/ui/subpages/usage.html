@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>蜂窝数据用量</a>
+  </div>
+  <div class="pad">{{XACCSEG}}</div>
+  <div class="{{XACCONE}}">
+  <div class="big {{XACCCLS}}">
+    <span class="k">{{XACCCAP}}</span>
+    <span class="v">{{XMONTH}}</span>
+    <span class="bar"><span class="f" style="width:{{XPCT}}%"></span></span>
+    <span class="s"><span class="r">{{XRESET}}</span>{{XLEFT}}</span>
+  </div>
+  <div class="grp">
+    {{XACCROWS}}
+  </div>
+  </div>
+  {{XBUSY}}
+  <div class="sd">{{XST}}</div>
+  <div class="{{XACCONE}}">
+  <div class="card">
+    <div class="ctitle"><span class="r"><span class="lv2">↓</span> {{RXSPEED}}　<span class="up1">↑</span> {{TXSPEED}}</span>实时网速</div>
+    <div id="chart-net" class="chart"></div>
+  </div>
+  <div class="rows">
+    <a href="act:spunit" class="row">
+      <span class="lab">网速单位<span class="st">{{SPUNITSTATE}}</span></span>
+      <span class="ctrl"><span class="sw {{SPUNITCLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  <div class="note">各 SIM 卡单独统计。若要获取最准确的本期用量，请联系运营商。</div>
+  </div>
+  <div class="pgpad"></div>
+</body>
+</html>

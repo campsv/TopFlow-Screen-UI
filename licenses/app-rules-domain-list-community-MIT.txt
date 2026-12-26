@@ -1,0 +1,5 @@
+应用分类名单（proxy/rules/app-*.mrs）来自 MetaCubeX/meta-rules-dat（meta 分支），
+它由 v2fly/domain-list-community 整理而来，后者以 MIT 许可发布：
+https://github.com/MetaCubeX/meta-rules-dat
+https://github.com/v2fly/domain-list-community
+app-own-*.txt 是 TopFlow 自己整理的。

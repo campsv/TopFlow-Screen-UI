@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>限速</a>
+  </div>
+  <div class="card">
+    <div class="srow">下载（Mbps）</div>
+    {{XLIMD}}
+  </div>
+  <div class="card">
+    <div class="srow">上传（Mbps）</div>
+    {{XLIMU}}
+  </div>
+  {{XLIMNOTE}}
+  <div class="note">硬件加速的流量可能不受限速控制，以测速结果为准。</div>
+  <div class="pgpad"></div>
+</body>
+</html>

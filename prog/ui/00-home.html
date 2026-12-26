@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} home gen-{{GENCLASS}} {{XROOM}}">
+  {{STATUSBAR}}
+  <div class="hcs">{{XCARDS}}</div>
+  <div class="main">
+    <a href="act:sub:devices.html" class="net">
+      <span class="nk"><span class="nr">聚合 {{AGGSUM}} · {{XCLIENTS}} 台设备</span>网速</span>
+      <span class="rate"><span class="up"><span class="up1"></span> {{TXSPEED}}</span><span class="dn1"></span> {{RXSPEED}}</span>
+      <span id="chart-net" class="chart"></span>
+    </a>
+    {{XALERT}}
+  </div>
+  {{DOTS}}
+  <div class="nav">
+    <a href="act:sub:signal.html" class="n"><span class="ni"></span>蜂窝</a>
+    <a href="act:sub:devices.html" class="n"><span class="ni"></span>设备</a>
+    <a href="act:sub:wifi.html" class="n"><span class="ni"></span>无线</a>
+    <a href="act:sub:sms.html" class="n"><span class="ni"></span>{{XUNREAD}}信息</a>
+    <a href="act:sub:settings.html" class="n"><span class="ni"></span>设置</a>
+  </div>
+</body>
+</html>

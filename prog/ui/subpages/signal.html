@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr">每 2 秒刷新</span>
+    <a href="act:back" class="subback"><span class="bk"></span>蜂窝网络</a>
+  </div>
+  <div class="trio"><a href="act:sub:sim.html"><span class="h-sim"><i></i>SIM 卡</span></a><a href="act:sub:find.html"><span class="h-net"><i></i>信号检测</span></a><a href="act:sub:speed.html"><span class="h-data"><i></i>测速</span></a></div>
+  {{MODEMCARDS}}
+  <div class="grp">
+    <a href="act:sub:mobile.html" class="li"><span class="liv">{{XDATASTATE}}<span class="go"></span></span><span class="tic h-net"></span>蜂窝数据选项</a>
+    <a href="act:sub:lock.html" class="li"><span class="liv"><span class="go"></span></span><span class="tic h-net"></span>网络模式与频段</a>
+    <a href="act:sub:link.html" class="li"><span class="liv">{{AGGSUM}}<span class="go"></span></span><span class="tic h-route"></span>聚合与断线切换</a>
+    <a href="act:sub:data.html" class="li"><span class="liv">{{XMONTH}}<span class="go"></span></span><span class="tic h-data"></span>流量</a>
+    <a href="act:sub:check.html" class="li"><span class="liv">质量、基站、NAT<span class="go"></span></span><span class="tic h-net"></span>网络检测</a>
+  </div>
+  {{SIGNALCARDS}}
+  {{NEIGHBORCARDS}}
+  <div class="pgpad"></div>
+</body>
+</html>

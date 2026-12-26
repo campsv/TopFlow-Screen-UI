@@ -1,0 +1,49 @@
+diff -ruN -x .git /home/user/cosxs/speedtaier-cli/internal/cli/cli.go st/speedtaier-cli/internal/cli/cli.go
+--- /home/user/cosxs/speedtaier-cli/internal/cli/cli.go	2026-12-17 19:12:13.375447550 +0000
++++ st/speedtaier-cli/internal/cli/cli.go	2026-12-17 19:13:48.029967374 +0000
+@@ -2,8 +2,10 @@
+ 
+ import (
+ 	"context"
++	"encoding/json"
+ 	"errors"
+ 	"fmt"
++	"io"
+ 	"os"
+ 	"os/signal"
+ 	"strconv"
+@@ -59,6 +61,7 @@
+ 	noSingle      bool
+ 	selectNode    bool
+ 	noProgress    bool
++	jsonOut       bool
+ 	noUpdateCheck bool
+ }
+ 
+@@ -105,6 +108,7 @@
+ 	pf.StringVar(&a.cfg.iface, "interface", runner.InterfaceAuto,
+ 		"测速使用的网卡: auto(检测到透明代理时自动绑定物理网卡)、none(按系统路由)或网卡名如 en0")
+ 	pf.BoolVar(&a.cfg.noProgress, "no-progress", false, "关闭实时进度")
++	pf.BoolVar(&a.cfg.jsonOut, "json", false, "结果以一行 JSON 写到 stdout(TopFlow 屏幕用)")
+ 	pf.BoolVar(&a.cfg.noUpdateCheck, "no-update-check", false, "不检查新版本(也可设置环境变量 "+noUpdateCheckEnv+"=1)")
+ 	_ = cmd.RegisterFlagCompletionFunc("province",
+ 		cobra.FixedCompletions(taier.KnownProvinces(), cobra.ShellCompDirectiveNoFileComp))
+@@ -169,10 +173,17 @@
+ 
+ 	current := readBuildInfo().Version
+ 	newer := a.startUpdateCheck(current)
+-	ui := newUI(a.cfg.noProgress, surveyOnly)
++	ui := newUI(a.cfg.noProgress || a.cfg.jsonOut, surveyOnly)
++	if a.cfg.jsonOut {
++		ui.out = io.Discard
++	}
+ 	ui.banner(current)
+ 	res := runner.Run(ctx, cfg, ui)
+ 	ui.finish(res)
++	if a.cfg.jsonOut {
++		b, _ := json.Marshal(res)
++		fmt.Fprintln(os.Stdout, string(b))
++	}
+ 	if latest := newer(); latest != "" {
+ 		ui.notice(latest, current)
+ 	}

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="hero find {{XSIG}}"><div class="subtop"><a href="act:back" class="subback"><span class="bk"></span>信号检测</a></div><span class="hk">信号{{XFLEVEL}}</span><span class="num">{{XFVAL}}<i> dBm</i></span><span class="hb">{{XFBARS}}</span><span class="hs">{{XFBEST}}</span></div>
+  <div class="fmain">
+  <div class="card">
+    <div class="ctitle"><span class="r mut">{{XFRANGE}}</span>最近 60 次</div>
+    <div id="pa-hist" class="hist"></div>
+  </div>
+  <div class="card">
+    <div class="ctitle"><span class="r mut">{{XFQ}}</span>信号质量 SINR</div>
+    <div id="pa-sinr" class="hist"></div>
+  </div>
+  <div class="grp">
+    {{XFIND}}
+  </div>
+  <div class="note">缓慢移动设备，数值变绿即为较佳位置。5 分钟内不熄屏。</div>
+  <a href="act:x:findreset" class="btn">重新开始</a>
+  </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>关于本机</a>
+  </div>
+  <div class="grp">
+    <div class="duo"><span class="dc"><span class="ck">型号名称</span><span class="cvs">{{XMODEL}}</span></span><span class="dc"><span class="ck">已运行</span><span class="cvs">{{UPTIME}}</span></span></div>
+    <div class="duo"><span class="dc w2"><span class="ck">软件版本</span><span class="cvs">{{SWVER}}</span></span></div>
+    <div class="duo"><span class="dc"><span class="ck">CPU</span><span class="cvs">{{CPUUSAGE}}%，{{CPUTEMP}}°</span></span><span class="dc"><span class="ck">内存</span><span class="cvs">{{MEMDETAIL}}</span></span></div>
+    <div class="duo"><span class="dc w2"><span class="ck">网页管理</span><span class="cvs">{{DHCP_IP}}</span></span></div>
+    <div class="dend"></div>
+  </div>
+  <div class="grp">
+    <div class="kv"><a href="act:revealimei" class="act">{{IMEIBTN}}</a><span class="ck">IMEI</span><span class="cv">{{IMEI}}</span></div>
+  </div>
+  <div class="pgpad"></div>
+</body>
+</html>

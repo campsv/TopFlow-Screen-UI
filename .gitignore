@@ -1,0 +1,19 @@
+# 签名密钥和证书私钥，绝不提交
+*.jks
+*.keystore
+*.p12
+*.pk8
+*.key
+topflow-app-key*
+.env*
+
+# 编译和打包产物，放在 Releases
+*.apk
+*.ipa
+*.tar.gz
+*.o
+*.a
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

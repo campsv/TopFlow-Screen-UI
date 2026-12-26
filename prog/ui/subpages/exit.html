@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>出口 IP 与延迟</a>
+  </div>
+  <div class="big">
+    <span class="k">网站识别的地址</span>
+    {{XEXIP}}
+    <span class="s mut">{{XEXWHO}}</span>
+  </div>
+  <div class="grp">
+    {{XEXROWS}}
+  </div>
+  <a href="act:x:exit" class="btn fill">{{XEXBTN}}</a>
+  <div class="note">检测设备自身出口，不经代理。</div>
+  <div class="grp">
+    <a href="act:sub:purity.html" class="li"><span class="liv"><span class="go"></span></span><span class="tic h-route"></span>纯净度检测</a>
+  </div>
+  <a href="act:x:redial" class="btn {{XRDCLS}}">{{XRDBTN}}</a>
+  <div class="note">{{XRDNOTE}}</div>
+  <div class="pgpad"></div>
+</body>
+</html>

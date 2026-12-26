@@ -1,0 +1,20 @@
+
+/* ================= 玻璃（iOS 27 风格）=================
+   只在有壁纸时生效（<body> 带 wp）。url(glass) 是屏幕程序自己的液态玻璃：
+   下面的壁纸模糊后透出来，边上有亮边。
+   这里只写材质，不写位置、大小、圆角和选中的颜色：那些在 layout.css，两种风格共用。 */
+body.wp { background: @page url(wallpaper); }
+.wp .grp, .wp .rows, .wp .card, .wp .list, .wp .chart, .wp .net, .wp .hcs, .wp .seg, .wp .btn, .wp .mdm, .wp .nav, .wp .bsr, .wp .st-card, .wp .func-tile, .wp .subback .bk { background: url(glass); border-color: transparent; }
+.wp .li, .wp .kv, .wp .dv, .wp .pick, .wp .rows .row, .wp .mrow, .wp .dr, .wp .sms, .wp .prow, .wp .lgr, .wp .hc, .wp .ccd, .wp .aggp { border-color: rgba(255,255,255,0.13); }
+.wp .note, .wp .group { color: @txt; }
+.wp .btn.fill, .wp .segc.seg-on { background: @acc; color: @ai; }
+.wp .btn.armed { background: @warn; color: @page; }
+.wp .sw.off { background: rgba(120,120,128,0.42); }
+.wp .find .subback .bk { background: rgba(255,255,255,0.34); }
+.wp .home .chart, .home.wp .chart, .wp .net .chart, .wp .card .chart { background: transparent; }
+/* 图表、数字格、基站记录：和卡片一样透出壁纸 */
+.wp .bars, .wp .barx { background: rgba(255,255,255,0.10); } .wp .grp .bars, .wp .grp .barx { background: transparent; }
+.wp .bars .bar.bar-no, .wp .slider .trk, .wp .sd .meter { background: rgba(255,255,255,0.20); }
+.wp .days a span, .wp .chip2 span, .wp .tile span, .wp .bchip, .wp .bar { background: rgba(255,255,255,0.12); }
+.wp .days a.on span, .wp .chip2.on span { background: @acc; color: @ai; } .wp .chip2.arm span { background: @warn; color: @page; }
+.wp .aoff-on, .wp .bchip-on { background: @acc; }

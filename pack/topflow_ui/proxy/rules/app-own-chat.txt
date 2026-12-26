@@ -1,0 +1,15 @@
++.weixin.qq.com
++.wx.qq.com
++.wechat.com
++.weixinbridge.com
++.wx.qlogo.cn
++.mmbiz.qpic.cn
++.qlogo.cn
++.im.qq.com
++.meeting.tencent.com
++.voovmeeting.com
++.feishu.cn
++.larksuite.com
++.zoom.com.cn
++.teams.microsoft.com
++.skype.com

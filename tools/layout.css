@@ -1,0 +1,395 @@
+
+/* ================= 版式 =================
+   一套版式，两种材质：这里定位置、大小和圆角，glass.css 只换背景，两边永远对得上。
+   卡片圆角 24，左右离屏幕 12、内容再缩 14；卡片外面的小标题、说明、大数字也从 26 开始，和卡片里的字对齐。
+   按钮、分段、开关是胶囊。选中、打开、主要按钮只用主色 acc；红色只给删除、关机和出错。
+   图标颜色按类别（palette.py 的 FEAT），图表和小方块的颜色是哪张卡（c1 c2 c3）。 */
+body { background: @page; color: @txt; }
+body.mo { background: transparent; }
+a { color: @txt; text-decoration: none; }
+b { font-weight: 700; }
+.sbar { padding-left: 10px; background: transparent; }
+.hide { display: none; }
+.mut, .muted { color: @dim; font-weight: 400; }
+.q-good, .ok, .lv3 { color: @ok; } .q-mid, .lv1 { color: @warn; } .q-bad, .lv0 { color: @bad; } .lv2 { color: @info; } .q-off { color: @faint; }
+
+/* 标题栏：返回是圆钮，标题靠左 */
+.subtop { height: 52px; line-height: 52px; margin: 0; padding: 0; }
+.subback { display: block; float: left; position: relative; width: auto; min-width: 0; height: 52px; line-height: 52px; margin: 0; padding: 0 12px 0 54px; border-radius: 0; text-align: left; font-size: 19px; font-weight: 700; color: @txt; white-space: nowrap; }
+.subback .bk { display: block; position: absolute; left: 12px; top: 9px; width: 34px; height: 34px; line-height: 34px; border-radius: 17px; background: @card2; text-align: center; font-size: 18px; }
+.sheet .subback { display: block; padding-left: 16px; }
+.sheet .subback .bk { display: none; }
+.subr { display: block; float: right; height: 52px; line-height: 52px; padding-right: 26px; font-size: 13px; font-weight: 400; color: @dim; }
+.subr a { display: block; height: 52px; padding: 0 26px 0 16px; margin-right: -26px; font-size: 14px; font-weight: 700; color: @info; }
+.ib { display: block; float: left; width: 64px; height: 52px; padding-left: 16px; font-size: 15px; color: @dim; }
+.subclr { display: block; float: right; width: 64px; height: 52px; line-height: 52px; text-align: center; font-size: 15px; font-weight: 700; color: @info; }
+.subname { left: 70px; right: 70px; font-size: 17px; line-height: 52px; font-weight: 700; }
+.cur { font-weight: 400; color: @acc; }
+
+/* 成组的行 */
+.grp, .rows, .card, .list { display: block; margin: 0 12px 12px; padding: 0; border: 0; border-radius: 24px; background: @card; overflow: hidden; }
+.card, .rows, .list { padding: 0 14px; }
+.card { padding: 13px 14px; }
+.card.mdm { padding: 12px 14px 4px; }
+.group { padding: 2px 26px 7px; font-size: 13px; line-height: 18px; font-weight: 700; color: @dim; }
+.li { display: block; position: relative; height: 52px; line-height: 52px; margin: 0 14px; border-bottom: 1px solid @line; font-size: 15px; font-weight: 700; overflow: hidden; }
+.li.z, .dv.z, .kv.z, .pick.z, .dr.z { border-bottom: 0; }
+.grp .li:last-child, .grp .dv:last-child, .grp .pick:last-child, .grp .pickw:last-child .pick, .grp .kv:last-child, .grp .dr:last-child, .rows .row:last-child, .list .sms:last-child { border-bottom: 0; }
+.liv { float: right; height: 52px; line-height: 52px; font-size: 14px; font-weight: 400; color: @dim; }
+.go { font-size: 14px; padding-left: 4px; color: @faint; }
+.tic { display: block; float: left; width: 30px; height: 30px; line-height: 30px; margin: 11px 12px 0 0; border-radius: 9px; text-align: center; font-size: 18px; font-weight: 400; color: #ffffff; }
+.lic { display: block; float: left; font-size: 18px; margin-right: 10px; color: @warn; }
+.act2, .kv .act, .pe { color: @info; font-weight: 700; }
+.rows .row { padding: 10px 0; border-bottom: 1px solid @line; }
+.row + .row { border-top: 0; }
+.row .lab { padding-right: 8px; font-size: 15px; line-height: 21px; font-weight: 700; }
+.row .lab .st { margin-top: 1px; font-size: 12px; line-height: 17px; font-weight: 400; color: @dim; }
+.row .ctrl { width: 52px; text-align: left; }
+.sw { width: 52px; height: 30px; border-radius: 15px; }
+.sw.off { background: @off; } .sw.on { background: @acc; }
+.sw .kn { top: 3px; width: 32px; height: 24px; border-radius: 12px; background: @knob; }
+.sw.off .kn { left: 3px; } .sw.on .kn { left: 17px; }
+.note { padding: 0 26px 12px; font-size: 12px; line-height: 18px; color: @dim; }
+.note.warn { color: @warn; }
+.busy { margin: 0 12px 12px; padding: 11px 14px; border-radius: 20px; background: @acc; color: @ai; font-size: 13px; line-height: 18px; font-weight: 700; }
+.empty { padding: 26px 14px; text-align: center; font-size: 14px; line-height: 20px; color: @dim; }
+.blank { padding: 46px 24px 40px; text-align: center; font-size: 13px; line-height: 20px; color: @dim; }
+.blank b { display: block; margin: 12px 0 4px; font-size: 17px; line-height: 24px; color: @txt; }
+.blank .bi { color: @info; }
+.bi { display: block; height: 34px; line-height: 34px; font-size: 32px; }
+.pad { padding: 0 12px 12px; }
+
+/* 按钮、分段、方格 */
+.btn, .card.resetbtn2 { display: block; height: 46px; line-height: 46px; margin: 0 12px 12px; padding: 0; border: 0; border-radius: 23px; color: @txt; background: @card2; text-align: center; font-size: 15px; font-weight: 700; }
+.btn.fill { background: @acc; color: @ai; }
+.btn.armed { background: @warn; color: @page; }
+.seg { margin-top: 10px; border: 0; border-radius: 21px; background: @card2; }
+.pad .seg { margin-top: 0; }
+.segc, .seg3 .segc, .seg4 .segc, .seg5 .segc, .seg6 .segc { font-size: 14px; line-height: 20px; padding: 11px 0; font-weight: 700; color: @txt; }
+.seg2 .segc { width: 50%; }
+.segc.seg-on { border-radius: 21px; background: @acc; color: @ai; }
+.aoff-on, .stsegc.on, .stbtn, .bchip-on { background: @acc; border-color: @acc; color: @ai; }
+.srow { font-size: 15px; line-height: 21px; font-weight: 700; }
+.srow .sval { font-size: 14px; font-weight: 400; color: @dim; }
+.sec { padding: 9px 0 0; font-size: 12px; line-height: 17px; letter-spacing: 0; color: @dim; }
+.title { font-size: 15px; line-height: 21px; font-weight: 700; }
+.title .sub { font-size: 13px; color: @dim; }
+.chips2 { margin: 0 8px 8px; font-size: 0; }
+.chip2 { display: inline-block; width: 60px; height: 46px; vertical-align: top; }
+.chip2.c6 { width: 50px; }
+.chip2 span { display: block; height: 40px; line-height: 40px; margin: 0 3px; border-radius: 14px; background: @card; text-align: center; font-size: 15px; font-weight: 700; }
+.chip2.on span { background: @acc; color: @ai; }
+.chip2.arm span { background: @warn; color: @page; }
+.tiles { margin: 0 8px 6px; font-size: 0; }
+.tile { display: inline-block; width: 101px; height: 60px; vertical-align: top; }
+.tile span { display: block; height: 52px; line-height: 52px; margin: 0 4px; border-radius: 16px; background: @card; text-align: center; font-size: 14px; font-weight: 700; }
+.trio { margin: 0 8px 12px; height: 76px; font-size: 0; }
+.trio a { display: block; float: left; width: 101px; }
+.trio a span { display: block; height: 76px; margin: 0 4px; border-radius: 24px; text-align: center; font-size: 14px; line-height: 20px; font-weight: 700; color: #ffffff; }
+.trio a span i { display: block; height: 38px; line-height: 48px; padding-top: 3px; font-style: normal; font-size: 22px; font-weight: 400; }
+
+/* 信号检测页整张卡片的颜色就是信号好坏 */
+.hero { display: block; position: relative; height: 150px; margin: 0 12px; border-radius: 28px; overflow: hidden; }
+.hero.qx { background: @card2; color: @txt; }
+.hk { display: block; position: absolute; left: 16px; top: 6px; font-size: 17px; line-height: 24px; font-weight: 700; }
+.num { display: block; position: absolute; left: 13px; top: 26px; font-size: 60px; line-height: 70px; font-weight: 700; white-space: nowrap; }
+.num i { font-style: normal; font-size: 16px; font-weight: 700; }
+.hb { display: block; position: absolute; right: 14px; top: 14px; width: 80px; height: 74px; }
+.hb span { display: block; position: absolute; bottom: 0; width: 12px; border-radius: 6px; }
+.hcells { display: block; position: absolute; left: 16px; right: 4px; top: 100px; height: 36px; font-size: 0; }
+.hcells .c { display: block; float: left; width: 55px; }
+.hcells .ck { display: block; font-size: 12px; line-height: 16px; font-weight: 400; }
+.hcells .cv { display: block; font-size: 14px; line-height: 19px; font-weight: 700; white-space: nowrap; }
+.nosig { display: block; text-align: center; padding-top: 34px; }
+.nosig b { display: block; font-size: 18px; line-height: 28px; margin-top: 6px; }
+/* 首页：三张卡一张一行，样子完全一样；下面是网速。信号好坏只染信号格和读数，卡的颜色只染方块和用量条。
+   上下的空和左右一样都是 12：状态栏的字、三张卡 32–276、网速 288–398、底栏 410–468。没有套餐就没有用量条（.np），两行字居中 */
+.hcs { height: 243px; margin: 6px 12px 0; padding: 0 0 1px; border-radius: 24px; background: @card; color: @txt; overflow: hidden; }
+.hc { display: block; position: relative; height: 69px; margin: 0 14px; padding: 11px 0 0; border-top: 1px solid @line; color: @txt; }
+.hc.np { height: 63px; padding-top: 17px; }
+.hc:first-child { border-top-color: transparent; }
+.hra { display: block; height: 24px; line-height: 24px; font-size: 15px; white-space: nowrap; overflow: hidden; }
+.ho { margin-left: 7px; font-size: 14px; font-weight: 700; }
+.ho .opl { font-size: 20px; }
+.hb2 { margin-left: 7px; font-size: 12px; color: @dim; }
+.hv { display: block; float: right; width: 68px; text-align: right; font-size: 11px; color: @dim; }
+.hv b { font-size: 17px; } .hv.hvs { width: auto; font-size: 13px; }
+.hs3, .hs2, .hs1, .hs0 { display: block; float: right; position: relative; width: 28px; height: 20px; }
+.hs3 i, .hs2 i, .hs1 i, .hs0 i { display: block; position: absolute; bottom: 0; width: 4px; border-radius: 2px; }
+.hs3 i { background: @ok; } .hs2 i { background: @info; } .hs1 i { background: @warn; } .hs0 i { background: @bad; }
+.hcs .hc i.un { background: rgba(255,255,255,0.18); }
+.hv .lv3 { color: @ok; } .hv .lv2 { color: @info; } .hv .lv1, .hv.lv1 { color: @warn; } .hv .lv0 { color: @bad; }
+.hrb { display: block; height: 20px; line-height: 20px; margin-top: 2px; font-size: 13px; color: @dim; white-space: nowrap; overflow: hidden; }
+.hrb b { color: @txt; font-size: 14px; }
+.hrr { display: block; float: right; } .hrr.over { color: @bad; font-weight: 700; }
+.tbar { display: block; height: 4px; margin: 7px 0 0; border-radius: 2px; background: rgba(255,255,255,0.18); }
+.tbar i { display: block; height: 4px; border-radius: 2px; background: @acc; }
+.tbar i.k1 { background: @c1; } .tbar i.k2 { background: @c2; } .tbar i.k3 { background: @c3; }
+.main { position: absolute; left: 0; right: 0; top: 288px; bottom: 0; }
+.net { display: block; position: relative; height: 110px; margin: 0 12px; border-radius: 24px; background: @card; overflow: hidden; }
+.nk { display: block; height: 18px; padding: 10px 14px 0; font-size: 12px; line-height: 18px; color: @dim; }
+.nr { display: block; float: right; }
+.rate { display: block; height: 28px; line-height: 28px; margin: 0 14px; overflow: hidden; font-size: 18px; font-weight: 700; white-space: nowrap; }
+.dn1 { color: @info; } .up1 { color: @data; }
+.rate .up { display: block; float: right; }
+.net .chart { display: block; position: absolute; left: 14px; right: 14px; bottom: 12px; height: 38px; margin: 0; border-radius: 0; background: transparent; }
+.alert { display: block; height: 34px; line-height: 34px; margin: 12px 12px 0; padding: 0 14px; border-radius: 17px; background: @warn; color: @page; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.alert .ai { display: block; float: left; font-size: 17px; margin-right: 8px; }
+.alert .am { float: right; font-weight: 400; }
+.roomy .alert { display: none; }
+/* 有提醒时三张卡和网速各让一点，空还是 12：三张卡 32–250、网速 262–352、提醒 364–398 */
+.tight .hcs { height: 216px; padding: 1px 0; } .tight .hc { height: 63px; padding-top: 8px; } .tight .hc.np { height: 58px; padding-top: 13px; } .tight .hrb { margin-top: 1px; } .tight .tbar { margin-top: 5px; }
+.tight .main { top: 262px; } .tight .net { height: 90px; } .tight .nk { padding-top: 7px; } .tight .net .chart { height: 27px; bottom: 10px; }
+.home .dots { display: none; }
+.nav { display: none; }
+.dots + .nav { display: block; }
+.nav { position: absolute; left: 12px; bottom: 12px; padding-left: 6px; width: 290px; height: 58px; border-radius: 29px; background: @card2; }
+.nav .n { display: block; float: left; position: relative; width: 57px; height: 58px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap; }
+.nav .ni { display: block; height: 30px; line-height: 38px; padding-top: 3px; font-size: 22px; font-weight: 400; }
+.badge { display: block; position: absolute; left: 33px; top: 5px; min-width: 8px; height: 16px; line-height: 16px; padding: 0 4px; border-radius: 8px; background: #e0314b; color: #ffffff; font-size: 11px; font-weight: 700; text-align: center; }
+
+/* 三路网络 */
+.mdm .title { padding: 0 0 6px; }
+.mrow { padding: 9px 0; border-top: 1px solid @line; }
+.mh .chip { height: 22px; line-height: 22px; padding: 0; margin: 0; border-radius: 0; background: transparent; color: @txt; font-size: 15px; font-weight: 700; }
+.mo { font-size: 15px; }
+.bsr { font-size: 13px; }
+.mm { margin-top: 2px; font-size: 15px; line-height: 21px; }
+.mr { font-size: 12px; line-height: 17px; color: @dim; }
+.mr .acc { color: @info; } .mr .acc2 { color: @data; }
+.ccd { border-top: 1px solid @line; }
+.cm span { font-weight: 700; } .cm .ml { font-weight: 400; }
+.aggp { height: 40px; line-height: 40px; border-top: 1px solid @line; font-size: 14px; }
+.aggp .ad.on { background: @ok; } .aggp .ad.off { background: @bad; }
+
+/* 设备、详情 */
+.kv { margin: 0 14px; padding: 11px 0; border-bottom: 1px solid @line; overflow: hidden; }
+.kv .ck, .duo .ck { display: block; font-size: 12px; line-height: 17px; color: @dim; }
+.kv .cv, .kv .cvs { display: block; font-size: 16px; line-height: 23px; font-weight: 700; }
+.kv .act { float: right; height: 40px; line-height: 40px; padding-left: 18px; font-size: 14px; }
+.dv { display: block; position: relative; height: 38px; margin: 0 14px; padding: 9px 24px 9px 50px; border-bottom: 1px solid @line; }
+.dv.nd { padding-left: 0; padding-right: 60px; }
+.dic { display: block; position: absolute; left: 0; top: 10px; width: 36px; height: 36px; line-height: 36px; border-radius: 12px; background: @h-wifi; color: #ffffff; text-align: center; font-size: 20px; font-weight: 400; }
+.dgo { display: block; position: absolute; right: 0; top: 0; height: 56px; line-height: 56px; font-size: 14px; color: @faint; }
+.dgo2 { display: block; position: absolute; right: 0; top: 0; height: 56px; line-height: 56px; font-size: 14px; font-weight: 700; color: @info; }
+.dn { display: block; font-size: 15px; line-height: 21px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.di { display: block; font-size: 12px; line-height: 17px; color: @dim; white-space: nowrap; overflow: hidden; }
+.who { position: relative; height: 56px; margin: 0 26px 12px; }
+.who .dic { top: 0; width: 56px; height: 56px; line-height: 56px; border-radius: 18px; font-size: 32px; }
+.wn { display: block; padding-left: 70px; font-size: 19px; line-height: 56px; font-weight: 700; white-space: nowrap; overflow: hidden; }
+.dic.es { background: @h-sim; } .dic.es.idle { background: @card2; color: @dim; }
+.wn.two { line-height: 25px; padding-top: 4px; }
+.wn.two i { display: block; font-style: normal; font-size: 13px; line-height: 20px; font-weight: 400; color: @dim; }
+.bar.go2 { margin: 10px 0 0; } .bar.go2 .f { background: @acc; }
+.sec.msg { font-size: 14px; line-height: 21px; color: @txt; }
+.alert2 { display: block; height: 44px; line-height: 44px; margin: 0 12px 12px; padding: 0 14px; border-radius: 22px; background: @warn; color: @page; font-size: 14px; font-weight: 700; overflow: hidden; }
+.alert2 .am { float: right; } .alert2 .ai { float: left; font-size: 18px; margin-right: 8px; }
+.duo { height: 40px; margin: 0 14px; padding: 10px 0 2px; font-size: 0; overflow: hidden; }
+.duo .dc { display: block; float: left; width: 134px; }
+.duo .dc.w2 { width: 268px; }
+.duo .cvs { display: block; font-size: 15px; line-height: 23px; font-weight: 700; white-space: nowrap; }
+.duo.tri .dc { width: 89px; }
+.dend { height: 10px; }
+.pick.no, .pick.no .di { color: @faint; }
+.pickw { position: relative; }
+.pick { display: block; position: relative; height: 38px; margin: 0 14px; padding: 9px 36px 9px 0; border-bottom: 1px solid @line; }
+.pickw .pick { padding-right: 92px; }
+.dot2 { display: block; position: absolute; right: 0; top: 17px; width: 18px; height: 18px; border: 2px solid @faint; border-radius: 11px; }
+.dot2.on { width: 8px; height: 8px; border: 7px solid @acc; background: @ai; }
+.pe { display: block; position: absolute; right: 44px; top: 0; width: 56px; height: 56px; line-height: 56px; text-align: center; font-size: 14px; }
+.pe.del { color: @bad; }
+.rec { display: inline-block; height: 17px; line-height: 17px; margin-left: 8px; padding: 0 6px; border-radius: 6px; background: @card2; font-size: 11px; font-weight: 700; color: @info; vertical-align: middle; }
+
+/* 大数字、流量、找信号 */
+.big { margin: 0 26px 14px; padding: 0; font-size: 13px; font-weight: 400; }
+.big .r { float: right; }
+.big .k { display: block; font-size: 13px; line-height: 18px; color: @dim; }
+.big .v { display: block; font-size: 50px; line-height: 58px; font-weight: 700; white-space: nowrap; }
+.big .v i { font-style: normal; font-size: 16px; color: @dim; }
+.big .s { display: block; font-size: 14px; line-height: 20px; font-weight: 700; }
+.big .s .r, .big .s.mut { color: @dim; font-weight: 400; }
+.bar { display: block; position: relative; height: 12px; margin: 6px 0 9px; border-radius: 6px; background: @card2; overflow: hidden; }
+.bar .f { display: block; position: absolute; left: 0; top: 0; height: 12px; border-radius: 6px; background: @acc; }
+.bars { height: 110px; margin-top: 8px; }
+.dr { height: 40px; line-height: 40px; margin: 0 14px; border-bottom: 1px solid @line; font-size: 14px; }
+.liv2 { float: right; font-weight: 700; }
+.days { margin: 0 6px; font-size: 0; }
+.days a { display: inline-block; width: 44px; height: 50px; text-align: center; }
+.days a span { display: block; width: 40px; height: 40px; line-height: 40px; margin: 5px 2px; border-radius: 14px; background: @card; font-size: 15px; font-weight: 700; }
+.days a.on span { background: @acc; color: @ai; }
+.ctitle { font-size: 14px; line-height: 20px; }
+.chart { height: 66px; border-radius: 12px; background: @card2; }
+.hist { height: 66px; }
+.hero.find { height: 188px; }
+.find .subtop { position: absolute; left: 0; top: 0; width: 296px; }
+.find .subback .bk { left: 8px; top: 8px; } .find .subback { padding-left: 50px; }
+.find .hk { top: 50px; }
+.find .num { top: 68px; }
+.find .hb { top: 58px; }
+.find .hs { display: block; position: absolute; left: 16px; top: 142px; font-size: 15px; line-height: 20px; font-weight: 700; }
+.fmain { position: relative; padding: 12px 0 14px; }
+.fop { margin-left: 8px; font-size: 14px; font-weight: 400; color: @dim; }
+
+/* 输入 */
+.iv { margin: 2px 12px 0; padding: 11px 12px; min-height: 24px; border: 2px solid @acc; border-radius: 20px; background: @card; color: @txt; font-size: 18px; line-height: 24px; font-weight: 700; word-break: break-all; }
+.iv .u { float: right; font-size: 15px; font-weight: 400; color: @dim; }
+.ih { padding: 8px 26px 0; height: 34px; font-size: 13px; line-height: 17px; color: @dim; overflow: hidden; }
+.ih .r { float: right; padding-left: 10px; }
+.ih .q-bad { font-weight: 700; }
+.ih .py { font-size: 15px; font-weight: 700; color: @txt; }
+.keys { position: absolute; left: 0; right: 0; bottom: 4px; }
+.kb { width: 320px; font-size: 0; text-align: center; }
+.kb a { display: inline-block; width: 32px; height: 50px; vertical-align: top; }
+.kb a span { display: block; height: 44px; line-height: 43px; margin: 3px 2px; border-radius: 10px; background: @card2; text-align: center; font-size: 19px; font-weight: 700; }
+.kb a.fn { width: 46px; }
+.kb a.fn span { background: @card; color: @dim; font-size: 13px; }
+.kb a.fn.on span { background: @acc; color: @ai; }
+.kb a.sym { width: 64px; } .kb a.sp { width: 160px; } .kb a.ok { width: 96px; } .kb a.okw { width: 320px; }
+.kb a.sym span { background: @card; color: @dim; font-size: 14px; }
+.kb a.sp span { font-size: 14px; color: @dim; }
+.kb a.ok span, .kb a.okw span { background: @acc; color: @ai; font-size: 16px; }
+.kb a.okw span { margin: 3px 8px; }
+.kn3 a { width: 104px; height: 60px; }
+.kn3 a span { height: 54px; line-height: 53px; margin: 3px; border-radius: 16px; font-size: 24px; }
+.kn3 a.fn { width: 104px; }
+.kn3 a.fn span { font-size: 15px; }
+.kb a.zh { width: 40px; } .kb a.zh span { background: @card; color: @dim; font-size: 15px; }
+.kb a.zh.on span { background: @info; color: @page; }
+.kb a.sp.sz { width: 120px; }
+.cb { width: 320px; height: 42px; font-size: 0; background: @card; overflow: hidden; }
+.cb a { display: inline-block; height: 42px; line-height: 41px; text-align: center; vertical-align: top; }
+.cb .cc { font-size: 19px; font-weight: 700; }
+.cb .ca { width: 36px; font-size: 18px; color: @dim; }
+.cb .cz { display: inline-block; height: 42px; line-height: 42px; font-size: 14px; color: @dim; }
+.ccd .cb { width: auto; height: auto; background: transparent; font-size: 16px; overflow: visible; }
+
+/* 短信 */
+.sms { position: relative; padding: 10px 0 10px 16px; border-bottom: 1px solid @line; }
+.sms + .sms { border-top: 0; }
+.smsh { line-height: 21px; }
+.smsn { font-size: 15px; }
+.smsd { font-size: 12px; color: @dim; }
+.smsp { margin-top: 1px; font-size: 13px; line-height: 19px; color: @dim; }
+.sms.un .smsp { color: @txt; }
+.undot { display: none; }
+.sms.un .undot { display: block; position: absolute; left: 0; top: 17px; width: 8px; height: 8px; border-radius: 4px; background: @info; }
+.sheet1 { position: absolute; left: 0; right: 0; top: 26px; bottom: 0; background: @page; color: @txt; }
+.sheet1 .smsmview { left: 26px; right: 18px; top: 58px; bottom: 78px; }
+.sheet1 .smsmbody { color: @txt; font-size: 17px; line-height: 28px; font-weight: 400; }
+.smsmt { font-size: 13px; line-height: 22px; color: @dim; }
+.two2 { position: absolute; left: 12px; right: 12px; bottom: 14px; height: 46px; }
+.two2 .btn { display: block; width: 144px; margin: 0; }
+.h1 { float: left; } .h2 { float: right; }
+
+/* 频段弹窗 */
+.modal { left: 12px; right: 12px; top: 58px; bottom: auto; padding: 16px 14px 14px; border: 0; border-radius: 24px; background: @card; color: @txt; }
+.modal .mtitle { padding-bottom: 12px; font-size: 18px; line-height: 24px; font-weight: 700; text-align: left; color: @txt; }
+.mbands { margin-right: -8px; text-align: left; font-size: 0; }
+.bchip, .bchip-on { box-sizing: border-box; width: 60px; height: 40px; line-height: 40px; margin: 0 8px 8px 0; padding: 0; border: 0; border-radius: 14px; font-size: 14px; font-weight: 700; }
+.bchip { background: @card2; color: @txt; }
+.mbtns { position: relative; left: 0; right: 0; bottom: 0; height: 48px; margin-top: 8px; font-size: 0; overflow: visible; }
+.mbtn2 { box-sizing: border-box; width: 84px; height: 48px; line-height: 48px; margin: 0 8px 0 0; padding: 0; border: 0; border-radius: 24px; background: @card2; color: @txt; font-size: 15px; font-weight: 700; }
+.mbtn2.prim { margin-right: 0; background: @acc; color: @ai; }
+
+/* 亮度、底色 */
+.slider { position: relative; height: 26px; margin: 8px 0 0; background: transparent; border-radius: 0; overflow: visible; }
+.slider .trk { display: block; position: absolute; left: 0; right: 0; top: 9px; height: 8px; border-radius: 4px; background: @card2; }
+.slider .sfill { position: absolute; left: 0; top: 9px; height: 8px; border-radius: 4px; background: @acc; }
+.slider .knb { display: block; position: absolute; right: -11px; top: -7px; width: 14px; height: 14px; border: 4px solid @acc; border-radius: 11px; background: @knob; }
+.swr { height: 62px; padding: 10px 0 0; font-size: 0; }
+.swr a { display: block; float: left; width: 84px; height: 62px; text-align: center; font-size: 13px; line-height: 20px; font-weight: 700; }
+.swr .sd { display: block; position: relative; width: 48px; height: 32px; margin: 0 auto 6px; border-radius: 11px; border: 2px solid @card; }
+.swr .sd i { display: block; position: absolute; left: 8px; top: 10px; width: 12px; height: 12px; border-radius: 6px; }
+.swr .sd i + i { left: 26px; }
+.th-ocean .s1 .sd, .th-sunset .s2 .sd, .th-violet .s3 .sd { border-color: @info; }
+
+/* 快捷开关、电源、锁屏 */
+.cc-grid { padding: 2px 12px 0; }
+.ccb { width: 92px; margin-bottom: 12px; }
+.ccc { box-sizing: border-box; width: 64px; height: 64px; border-radius: 22px; background: @card2; }
+.ccb.on .ccc { background: @acc; }
+.ccl { font-size: 13px; line-height: 18px; color: @txt; }
+.sheet-hint { font-size: 12px; color: @dim; margin-top: 4px; }
+.pm-head { padding: 64px 0 24px; text-align: center; }
+.pm-title { font-size: 22px; line-height: 30px; font-weight: 700; }
+.pm-sub { font-size: 14px; line-height: 20px; color: @dim; }
+.pm-hint { text-align: center; font-size: 13px; color: @dim; margin-top: 10px; }
+.pwr { display: block; width: auto; height: 130px; margin: 0; padding: 0 12px; font-size: 0; }
+.pwr .pc { display: block; float: left; width: 144px; padding: 0; margin: 0; }
+.pwr .pc + .pc { float: right; }
+.pwr .pb { display: block; width: 144px; height: 118px; line-height: 22px; border: 0; border-radius: 28px; text-align: center; font-size: 17px; font-weight: 700; color: #ffffff; }
+.pwr .pb i { display: block; height: 62px; line-height: 76px; font-style: normal; font-size: 32px; font-weight: 400; }
+.pwr .pb.armed { background: @warn; color: #1a1430; }
+a.kp { width: 90px; height: 62px; line-height: 61px; border-radius: 20px; background: @card; font-size: 26px; font-weight: 700; color: @txt; }
+a.kp.kpx { background: transparent; font-size: 16px; color: @dim; }
+.kprow { margin-bottom: 8px; }
+.lock-title { font-size: 19px; }
+.ring { border-color: @faint; }
+.pin-slots .dot { background: @acc; }
+.pin-del { border-radius: 12px; border: 0; background: @card2; }
+.lock-err { top: 52px; height: 38px; line-height: 38px; padding: 0; border-radius: 19px; background: @bad; color: @page; }
+
+/* 其余程序自带的页面 */
+.qr { width: 188px; height: 188px; margin: 2px auto 10px; border-radius: 24px; background: #ffffff; }
+.qrc { padding-bottom: 14px; text-align: center; font-size: 13px; line-height: 18px; color: @dim; }
+.grid2 td { padding: 6px 0; font-size: 14px; }
+.grid2 td.gl { border-right: 0; }
+.st-card { margin: 0 12px 12px; padding: 13px 14px; border: 0; border-radius: 24px; background: @card; }
+.stsegc { border: 0; border-radius: 18px; background: @card2; color: @txt; }
+.stbtn { border-radius: 23px; }
+.func-tile { display: block; height: 52px; margin: 0 12px 8px; padding: 0 14px; border: 0; border-radius: 24px; background: @card; }
+.func-ic, .func-desc { display: none; }
+.func-name { padding: 0; font-size: 15px; line-height: 52px; }
+.func-go { height: 52px; line-height: 52px; }
+
+.big.near .bar .f { background: @warn; } .big.near .v { color: @warn; }
+.big.over .bar .f { background: @bad; } .big.over .v { color: @bad; }
+.lamp { display: inline-block; width: 9px; height: 9px; margin-right: 9px; border-radius: 5px; background: @faint; }
+.lamp.lg { background: @ok; } .lamp.ly { background: @warn; } .lamp.lr { background: @bad; }
+.lgr { position: relative; margin: 0 14px; padding: 9px 0 9px 52px; font-size: 14px; line-height: 20px; border-bottom: 1px solid @line; }
+.grp .lgr:last-child { border-bottom: 0; }
+.lgt { display: block; position: absolute; left: 0; top: 9px; color: @dim; }
+.bsr { margin: 0 12px 12px; padding: 11px 14px; border-radius: 24px; background: @card; font-size: 15px; line-height: 22px; }
+.bsr .r { float: right; font-size: 13px; color: @dim; } .bsr.on > div > .r { color: @ok; }
+.bsd { font-size: 13px; line-height: 20px; color: @dim; }
+.big .v.pxn { font-size: 24px; line-height: 38px; }
+.prow { position: relative; margin: 0 14px; padding: 10px 0; border-bottom: 1px solid @line; }
+.grp .prow:last-child { border-bottom: 0; }
+.prk { display: block; font-size: 13px; line-height: 18px; color: @dim; } .prv { display: block; font-size: 15px; line-height: 22px; font-weight: 700; }
+
+/* 网络数据（内容来自 topflow-linkd） */
+.sd .li { height: auto; min-height: 20px; line-height: 20px; padding: 14px 0; }
+.sd .lit { display: block; margin-right: 76px; }
+.sd .lit .st { display: block; margin-right: -60px; font-size: 12px; line-height: 17px; font-weight: 400; color: @dim; }
+.sd .liv { position: absolute; right: 0; top: 14px; height: 20px; line-height: 20px; }
+.sd .meter { display: block; height: 4px; margin: -5px 14px 6px; border-radius: 2px; background: @card2; overflow: hidden; }
+.sd .meter span { display: block; height: 4px; border-radius: 2px; background: @acc; }
+.sd .bars { height: 52px; margin: 0 12px; padding: 12px 14px 0; border-radius: 24px 24px 0 0; background: @card; font-size: 0; line-height: 0; white-space: nowrap; }
+.sd .bars .bar { display: inline-block; position: static; vertical-align: bottom; width: 9px; margin: 0 2px 0 0; border-radius: 2px; background: @acc; overflow: hidden; }
+.sd .b30 .bar, .sd .b28 .bar, .sd .b29 .bar, .sd .b31 .bar { width: 7px; margin-right: 1px; } .sd .b42 .bar { width: 5px; margin-right: 1px; } .sd .b48 .bar { width: 4px; margin-right: 1px; }
+.sd .k1 .bar { background: @c1; } .sd .k2 .bar { background: @c2; } .sd .k3 .bar { background: @c3; }     /* 哪张卡的图 */
+.sd .k1 span { background: @c1; } .sd .k2 span { background: @c2; } .sd .k3 span { background: @c3; }
+.sd .bars .bar.bar-no { background: @card2; }
+.sd .barx { display: block; margin: 0 12px 12px; padding: 4px 14px 11px; border-radius: 0 0 24px 24px; background: @card; font-size: 11px; line-height: 15px; color: @dim; }
+.sd .barx span + span { float: right; }
+.sd .grp .bars, .sd .grp .barx { margin: 0; border-radius: 0; }
+.sd .li.w .lit { margin-right: 122px; }
+.sd .li.w .lit .st { margin-right: 0; }
+.sd .li.f .lit, .sd .li.f .lit .st { margin-right: 0; }
+.sd .liv.ink { color: @txt; font-weight: 700; }
+.sd .liv .opl, .sd .lit .opl, .sd .sec .opl { font-size: 18px; margin: 0 2px 0 5px; }
+.sd .dn .opl { width: auto; min-width: 1em; font-size: 18px; margin: 0 2px 0 6px; }
+.wk .opl { font-size: 18px; margin-right: 6px; }
+.sd .card .q-bad { color: @bad; }
+.sd .card .q-warn { color: @warn; }
+/* 卡的颜色，在“卡 1”前面 */
+.cq { display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 3px; vertical-align: middle; }
+.cq.k1 { background: @c1; } .cq.k2 { background: @c2; } .cq.k3 { background: @c3; }
+/* a carrier's mark in place of its name (logos/, drawn by html_view.cpp) */
+.opl { display: inline-block; font-size: 22px; width: 1em; height: 1em; vertical-align: middle; }
+.mn .opl { font-size: 18px; }
+.pick .opl { width: 34px; margin-right: 8px; }
+.lab .opl { font-size: 18px; margin: 0 2px 0 5px; }
+.srow .opl { margin-right: 6px; }
+.di .opl { font-size: 18px; margin: 1px 0; vertical-align: top; }
+.mh .opl { font-size: 20px; margin: 1px 0 0 8px; vertical-align: top; }

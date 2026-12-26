@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}} {{SHEETCLASS}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>快捷开关</a>
+  </div>
+  <div class="cc-grid">
+    <a href="act:wifi" class="ccb {{WIFICLASS}}"><span class="ccc" id="cc-wifi"></span><span class="ccl">无线局域网</span></a>
+    <a href="act:nfc" class="ccb {{NFCCLASS}}"><span class="ccc" id="cc-nfc"></span><span class="ccl">NFC</span></a>
+    <a href="act:dps" class="ccb {{DPSCLASS}}"><span class="ccc" id="cc-dps"></span><span class="ccl">直供电</span></a>
+  </div>
+  {{CCEXTRA}}
+  <div class="card">
+    <div class="srow"><span class="sval">{{BRIGHT}}%</span>亮度</div>
+    <a href="act:bright" id="bright-bar" class="slider {{BRIGHTBAR}}"><span class="trk"></span><span class="sfill" style="width:{{BRIGHT}}%"><span class="knb"></span></span></a>
+  </div>
+  <div class="grp">
+    <a href="act:menu" class="li"><span class="liv"><span class="go"></span></span><span class="tic h-off"></span>重新启动与关机</a>
+  </div>
+  <div class="sheet-hint">上滑收起</div>
+</body>
+</html>

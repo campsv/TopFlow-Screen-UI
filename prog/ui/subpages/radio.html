@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>信道、带宽与功率</a>
+  </div>
+  {{XBUSY}}
+  <div class="pad">{{XRSEG}}</div>
+  <div class="group">信道</div>
+  <div class="chips2">{{XRCH}}</div>
+  <div class="card">
+    <div class="srow"><span class="sval">MHz</span>带宽</div>
+    {{XRBW}}
+    <div class="sec">带宽越大速度越快；周边无线局域网较多时，窄带宽更稳定。</div>
+  </div>
+  <div class="card">
+    <div class="srow"><span class="sval">{{XRPCT}}</span>发射功率</div>
+    {{XRPW}}
+    <div class="sec">降低功率可省电、降温，但覆盖范围缩小。</div>
+  </div>
+  <div class="note">建议使用自动信道。每次更改，无线局域网断开约 30 秒。</div>
+  <div class="pgpad"></div>
+</body>
+</html>

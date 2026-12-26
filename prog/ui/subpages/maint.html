@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>检修</a>
+  </div>
+  {{XBUSY}}
+  {{XCONFBAD}}
+  <div class="grp">
+    <a href="act:sub:log.html" class="li"><span class="liv">断网、过热<span class="go"></span></span><span class="tic h-sys"></span>设备记录</a>
+  </div>
+  <a href="act:x:redial" class="btn {{XRDCLS}}">{{XRDBTN}}</a>
+  <div class="note">{{XRDNOTE}}</div>
+  <a href="act:x:routes" class="btn {{XRTCLS}}">{{XRTBTN}}</a>
+  <div class="note">{{XRTNOTE}}</div>
+  <div class="rows">
+    <a href="act:x:share" class="row">
+      <span class="lab">状态接口<span class="st">{{XSHARE}}</span></span>
+      <span class="ctrl"><span class="sw {{XSHARECLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:x:ssh" class="row">
+      <span class="lab">SSH 登录<span class="st">{{XSSH}}</span></span>
+      <span class="ctrl"><span class="sw {{XSSHCLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:x:adb" class="row">
+      <span class="lab">ADB<span class="st">{{XADB}}</span></span>
+      <span class="ctrl"><span class="sw {{XADBCLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  <div class="note">状态接口供电脑和小组件读取信号、网速、电量。只读，不含卡号和短信。</div>
+  {{XFOTA}}
+  <a href="act:x:factory" class="btn {{XFCCLS}}">{{XFCBTN}}</a>
+  <div class="note">重新启动设备后返回此界面。</div>
+  <div class="pgpad"></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>蜂窝数据选项</a>
+  </div>
+  {{XBUSY}}
+  <div class="rows">
+    <a href="act:x:data" class="row">
+      <span class="lab">蜂窝数据<span class="st">{{XDATASTATE}}，{{XDATALINES}}</span></span>
+      <span class="ctrl"><span class="sw {{XDATACLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:x:roam" class="row">
+      <span class="lab">数据漫游<span class="st">{{XROAMSTATE}} {{XROAMNOW}}</span></span>
+      <span class="ctrl"><span class="sw {{XROAMCLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:x:guard" class="row">
+      <span class="lab">漫游时优先保证短信接收<span class="st">{{XGUARDSTATE}}</span></span>
+      <span class="ctrl"><span class="sw {{XGUARDCLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  <div class="grp">
+    <a href="act:sub:nets.html" class="li"><span class="liv">{{XNETSEL}}<span class="go"></span></span><span class="tic h-net"></span>网络选择</a>
+    <a href="act:sub:apn.html" class="li"><span class="liv"><span class="go"></span></span><span class="tic h-net"></span>蜂窝数据网络</a>
+  </div>
+  <div class="note">部分境外 SIM 卡在 5G SA 漫游时无法接收短信。打开后漫游时停用 SA，5G 仍可使用。</div>
+  <div class="note">漫游可能会产生额外费用，请先咨询运营商。</div>
+  <div class="pgpad"></div>
+</body>
+</html>

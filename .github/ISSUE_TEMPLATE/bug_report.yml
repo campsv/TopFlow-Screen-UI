@@ -1,0 +1,61 @@
+name: 问题报告
+description: 报告功能异常、崩溃或界面问题（中文或 English 均可）
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量写清版本、测试环境（真机还是电脑模拟）和复现步骤。
+        安全漏洞请不要在这里公开，请按 SECURITY.md 私下报告。
+  - type: textarea
+    id: what
+    attributes:
+      label: 发生了什么
+      description: 实际看到的现象，有截图或错误信息更好。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 怎么复现
+      description: 从哪一页开始、点了什么、之前做过什么。
+      placeholder: |
+        1. 打开「设置 → ...」
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 原本应该怎样
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: 屏幕与服务版本、App 版本（在网页后台「通用 → 软件更新」或设置里能看到）
+      placeholder: 例如 屏幕与服务 1.0，App 1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 在哪测的
+      options:
+        - 真机（MU5252）
+        - 电脑模拟
+        - 其他（请在正文说明）
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志或截图
+      description: 请先删掉密码、token、Wi‑Fi 信息、eSIM 激活码、ICCID、IMEI、IMSI 等个人信息。
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 确认
+      options:
+        - label: 我搜索过现有 Issue，没有找到相同问题
+        - label: 我删掉了日志和截图里的密码、token 和卡信息

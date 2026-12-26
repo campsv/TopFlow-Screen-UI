@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>网络模式与频段</a>
+  </div>
+  <div class="grp">
+    {{XMODES}}
+  </div>
+  <div class="grp">
+    <a href="act:sub:tune.html" class="li"><span class="liv">{{XTUNEST}}<span class="go"></span></span><span class="tic h-net"></span>信号优化</a>
+    <a href="act:sub:cells.html" class="li"><span class="liv">{{XCELLSTATE}}<span class="go"></span></span><span class="tic h-net"></span>小区锁定</a>
+  </div>
+  <div class="note">切换时短暂断网。</div>
+  <div class="group">仅使用选中的频段</div>
+  <div class="grp">
+    <a href="act:openmodal:sa" class="dv nd"><span class="dgo"></span><span class="dn">5G SA 频段</span><span class="di">{{CURSA}}</span></a>
+    <a href="act:openmodal:nsa" class="dv nd"><span class="dgo"></span><span class="dn">5G NSA 频段</span><span class="di">{{CURNSA}}</span></a>
+    <a href="act:openmodal:lte" class="dv nd"><span class="dgo"></span><span class="dn">4G 频段</span><span class="di">{{CURLTE}}</span></a>
+  </div>
+  <div class="note">选中频段无信号时将断网。</div>
+  <a href="act:resetband" class="btn">恢复自动选频</a>
+  <div class="pgpad"></div>
+</body>
+</html>

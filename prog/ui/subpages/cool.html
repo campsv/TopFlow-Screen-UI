@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>风扇与散热</a>
+  </div>
+  <div class="card">
+    <div class="srow"><span class="sval">{{FANSTATE}}</span>风扇</div>
+    {{FANSEG}}
+  </div>
+  <div class="card">
+    <div class="srow"><span class="sval">{{LIQSTATE}}</span>液冷</div>
+    {{LIQSEG}}
+  </div>
+  <div class="card">
+    <div class="title">温度</div>
+    {{TEMPS}}
+  </div>
+  <div class="pgpad"></div>
+</body>
+</html>

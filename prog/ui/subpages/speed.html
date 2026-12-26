@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>测速</a>
+  </div>
+  <div class="pad">{{XSPSEG}}</div>
+  <div class="card">
+    <div class="srow"><span class="sval"></span>测速服务器</div>
+    {{XSPSRV}}
+    <div class="sec">{{XSPSRVT}}</div>
+  </div>
+  <div class="big">
+    <span class="k">{{XSPKIND}}</span>
+    <span class="v">{{XSPD}}<i> {{XSPUNIT}}</i></span>
+    <span class="bar"><span class="f" style="width:{{XSPPCT}}%"></span></span>
+    <span class="s">{{XSPDST}}</span>
+  </div>
+  <a href="act:x:speed" class="btn fill">{{XSPDBTN}}</a>
+  <div class="grp">
+    <div class="li"><span class="liv">{{XSPDOWN}}</span>下载</div>
+    <div class="li"><span class="liv">{{XSPUP}}</span>上传</div>
+    <div class="li"><span class="liv">{{XSPPING}}</span>延迟</div>
+    <div class="li"><span class="liv">{{XSPJIT}}</span>抖动</div>
+    <div class="li"><span class="liv">{{XSPNODE}}</span>节点</div>
+  </div>
+  <div class="rows">
+    <a href="act:x:splite" class="row">
+      <span class="lab">省流量<span class="st">{{XSPLITE}}</span></span>
+      <span class="ctrl"><span class="sw {{XSPLITECLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  <div class="grp">
+    <a href="act:sub:stspeeds.html" class="li"><span class="liv">定时测速<span class="go"></span></span><span class="tic h-data"></span>测速记录</a>
+  </div>
+  <div class="note">全球网测采用开源程序 speedtaier-cli，非官方客户端。</div>
+  <div class="pgpad"></div>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>自动维护</a>
+  </div>
+  {{XBUSY}}
+  <div class="rows">
+    <a href="act:x:rec" class="row">
+      <span class="lab">断网自动恢复<span class="st">{{XRECSTATE}}</span></span>
+      <span class="ctrl"><span class="sw {{XRECCLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:x:recboot" class="row">
+      <span class="lab">恢复失败时重新启动<span class="st">{{XRECBOOTSTATE}}</span></span>
+      <span class="ctrl"><span class="sw {{XRECBOOTCLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  <div class="note">自动恢复{{XRECEVERY}}检测一次，连续 {{XRECFAILS}} 次失败后重新连接卡 1。备用卡在“聚合与断线切换”中设置。</div>
+  <div class="rows">
+    <a href="act:x:rb" class="row">
+      <span class="lab">每天定时重新启动<span class="st">{{XRBSTATE}}</span></span>
+      <span class="ctrl"><span class="sw {{XRBCLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  <div class="grp">
+    <a href="act:sub:time.html" class="li"><span class="liv"><span class="go"></span></span>重新启动时间</a>
+  </div>
+  <div class="pgpad"></div>
+</body>
+</html>

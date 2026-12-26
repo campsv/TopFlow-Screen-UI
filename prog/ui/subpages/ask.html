@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>{{XASKT}}</a>
+  </div>
+  {{XBUSY}}
+  {{XASKSEG}}
+  {{XCMDS}}
+  <div class="group">信息内容</div>
+  <div class="grp">
+    <div class="kv"><a href="act:x:edit:to" class="act">编辑</a><span class="ck">号码</span><span class="cv">{{XTO}}</span></div>
+    <div class="kv"><a href="act:x:edit:text" class="act">编辑</a><span class="ck">内容</span><span class="cv">{{XTEXT}}</span></div>
+  </div>
+  <a href="act:x:send" class="btn fill {{XSENDCLS}}">{{XSEND}}</a>
+  <div class="note">{{XASKNOTE}}</div>
+  <div class="pgpad"></div>
+</body>
+</html>

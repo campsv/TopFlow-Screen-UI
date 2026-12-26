@@ -1,0 +1,38 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: 三端菜单一致
+        run: python3 tools/check_menu.py
+
+      - name: Python 语法
+        run: python3 -m compileall -q tools link/tests admin/tests app/tests prog/tests/ui
+
+      - name: Shell 语法
+        run: git ls-files -z -- '*.sh' | xargs -0 -r bash -n
+
+      - name: 编译电脑版 linkd
+        run: bash link/build.sh host "$PWD/topflow-linkd-host"
+
+      - name: linkd 基础测试
+        run: python3 link/tests/test_link.py "$PWD/topflow-linkd-host"

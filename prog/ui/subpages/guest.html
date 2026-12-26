@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>访客网络</a>
+  </div>
+  {{XBUSY}}
+  <div class="rows">
+    <a href="act:x:guest" class="row">
+      <span class="lab">访客网络<span class="st">访客专用，与局域网设备隔离</span></span>
+      <span class="ctrl"><span class="sw {{XGCLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  <div class="{{XGSHOW}}"><div id="pa-qr" class="qr"></div>
+  <div class="qrc">使用相机扫描二维码以加入网络</div></div>
+  <div class="grp">
+    <div class="kv"><a href="act:x:edit:gssid" class="act">编辑</a><span class="ck">名称</span><span class="cv">{{XGSSID}}</span></div>
+    <div class="kv"><a href="act:x:edit:gkey" class="act">编辑</a><span class="ck">密码</span><span class="cv">{{XGKEY}}</span></div>
+  </div>
+  <div class="card">
+    <div class="srow"><span class="sval">{{XGLEFT}}</span>开放时长</div>
+    {{XGTIME}}
+    <div class="sec">到时自动关闭。{{XGCOUNT}}</div>
+  </div>
+  <div class="pgpad"></div>
+</body>
+</html>

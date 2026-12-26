@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>无线局域网</a>
+  </div>
+  {{XBUSY}}
+  {{XWSEG}}
+  <div class="{{XWREADY}}"><div id="pa-qr" class="qr"></div></div>
+  <div class="qrc">{{XQRCAP}}</div>
+  <div class="grp">
+    <div class="kv"><a href="act:x:edit:ssid" class="act">编辑</a><span class="ck">名称</span><span class="cv">{{XSSID}}</span></div>
+    <div class="kv"><a href="act:x:edit:key" class="act">编辑</a><a href="act:x:reveal" class="act">{{XKEYBTN}}</a><span class="ck">密码</span><span class="cv">{{XKEY}}</span></div>
+  </div>
+  <div class="grp">
+    <a href="act:sub:guest.html" class="li"><span class="liv">{{XGSTATE}}<span class="go"></span></span><span class="tic h-wifi"></span>访客网络</a>
+    <a href="act:sub:devices.html" class="li"><span class="liv">{{XCLIENTS}} 台<span class="go"></span></span><span class="tic h-wifi"></span>设备</a>
+    <a href="act:sub:radio.html" class="li"><span class="liv"><span class="go"></span></span><span class="tic h-wifi"></span>信道、带宽与功率</a>
+  </div>
+  <div class="rows">
+    <a href="act:wifi" class="row">
+      <span class="lab">无线局域网<span class="st">关闭后，所有设备将断开连接</span></span>
+      <span class="ctrl"><span class="sw {{WIFICLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:wifi24" class="row">
+      <span class="lab">2.4 GHz<span class="st">{{WIFI24STATE}}，最大兼容性</span></span>
+      <span class="ctrl"><span class="sw {{WIFI24CLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:wifi5" class="row">
+      <span class="lab">5 GHz<span class="st">{{WIFI5STATE}}，速度快，穿墙能力弱</span></span>
+      <span class="ctrl"><span class="sw {{WIFI5CLASS}}"><span class="kn"></span></span></span>
+    </a>
+    <a href="act:nfc" class="row">
+      <span class="lab">NFC 快速连接<span class="st">{{NFCSTATE}}，手机轻触即可连接</span></span>
+      <span class="ctrl"><span class="sw {{NFCCLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  <div class="pgpad"></div>
+</body>
+</html>

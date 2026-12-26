@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><link rel="stylesheet" href="style.css"></head>
+<body class="{{THEME}}">
+  {{STATUSBAR}}
+  <div class="subtop">
+    <span class="subr"></span>
+    <a href="act:back" class="subback"><span class="bk"></span>套餐与提醒</a>
+  </div>
+  {{XBUSY}}
+  <div class="pad">{{XACCSEG}}</div>
+  <div class="grp">
+    <a href="act:x:edit:quota" class="li"><span class="liv">{{XPLANQ}}<span class="go"></span></span>每月流量</a>
+    <a href="act:sub:day.html" class="li"><span class="liv">{{XPLAND}}<span class="go"></span></span>清零日</a>
+    <a href="act:x:edit:used" class="li"><span class="liv">{{XPLANU}}<span class="go"></span></span>校准已用流量</a>
+  </div>
+  <div class="rows">
+    <a href="act:x:limit" class="row">
+      <span class="lab">流量提醒<span class="st">{{XACCID}} 用量达 80% 和用尽时提醒</span></span>
+      <span class="ctrl"><span class="sw {{XLIMCLASS}}"><span class="kn"></span></span></span>
+    </a>
+  </div>
+  <div class="note">若要获取最准确的本期用量，请联系运营商。</div>
+  <div class="pgpad"></div>
+</body>
+</html>

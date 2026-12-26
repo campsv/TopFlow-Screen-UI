@@ -1,0 +1,12 @@
+{
+	"probes": [
+		{ "name": "Google", "host": "www.google.com" },
+		{ "name": "YouTube", "host": "www.youtube.com" },
+		{ "name": "Telegram", "host": "api.telegram.org" },
+		{ "name": "GitHub", "host": "github.com" },
+		{ "name": "百度", "host": "www.baidu.com" },
+		{ "name": "哔哩哔哩", "host": "www.bilibili.com" }
+	],
+	"status_api": { "on": false, "port": 18080 },
+	"screen": { "sleep_double_press": "none" }
+}
